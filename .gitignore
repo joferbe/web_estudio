@@ -1,0 +1,4 @@
+_generar/__pycache__/
+*.tmp
+Thumbs.db
+desktop.ini

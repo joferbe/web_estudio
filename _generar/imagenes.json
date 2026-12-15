@@ -1,0 +1,278 @@
+{
+ "antiguo-local-a-vivienda-exterior": {
+  "w": 2730,
+  "h": 1536,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "antiguo-local-a-vivienda-terraza": {
+  "w": 2752,
+  "h": 1536,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "antiguo-local-a-vivienda-salon": {
+  "w": 2752,
+  "h": 1536,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "antiguo-local-a-vivienda-cocina": {
+  "w": 2752,
+  "h": 1536,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "antiguo-local-a-vivienda-bano": {
+  "w": 2730,
+  "h": 1536,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "antiguo-local-a-vivienda-dormitorio": {
+  "w": 2730,
+  "h": 1536,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-con-terraza-castillo": {
+  "w": 1516,
+  "h": 1075,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1516
+  ]
+ },
+ "reforma-con-terraza-pueblo": {
+  "w": 3276,
+  "h": 1060,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-con-terraza-estructura": {
+  "w": 4096,
+  "h": 3072,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-con-terraza-suelo": {
+  "w": 4096,
+  "h": 3072,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "vivienda-nueva-fachada": {
+  "w": 1024,
+  "h": 572,
+  "anchos": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "vivienda-nueva-patio": {
+  "w": 1024,
+  "h": 572,
+  "anchos": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "vivienda-nueva-estar": {
+  "w": 1024,
+  "h": 572,
+  "anchos": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "cubierta-casas-de-campo-luz": {
+  "w": 4000,
+  "h": 3008,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-casas-de-campo-viguetas": {
+  "w": 4096,
+  "h": 3072,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-casas-de-campo-mallazo": {
+  "w": 4000,
+  "h": 3008,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-casas-de-campo-tejas": {
+  "w": 4000,
+  "h": 3008,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-casas-de-campo-conjunto": {
+  "w": 3892,
+  "h": 2918,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-pista-escolar-lateral": {
+  "w": 4000,
+  "h": 3008,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-pista-escolar-frente": {
+  "w": 4000,
+  "h": 3008,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-pista-escolar-general": {
+  "w": 3760,
+  "h": 2647,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-pista-escolar-cercha": {
+  "w": 2448,
+  "h": 3264,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "cubierta-metalica-conjunto": {
+  "w": 4096,
+  "h": 3072,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "cubierta-metalica-portico": {
+  "w": 3072,
+  "h": 4096,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "cubierta-metalica-correas": {
+  "w": 3072,
+  "h": 4096,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "forjado-de-rollizos": {
+  "w": 4032,
+  "h": 3024,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ }
+}
