@@ -32,6 +32,23 @@ def foto(nombre, alt, sizes="100vw", prioridad=False, clase="", foco=""):
 
 MEDIR = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
          if GOATCOUNTER else "")
+DATA_CLAVE = f' data-clave="{FORMULARIO}"' if FORMULARIO else ""
+NOTA_FORM = ('<p class="nota">Al pulsar «Enviar», el mensaje nos llega por correo y te contestamos por el teléfono o el correo que nos dejes. '
+             'Si lo prefieres, ábrelo en WhatsApp y envíalo tú.</p>' if FORMULARIO else
+             '<p class="nota">Al pulsar se abre tu correo o tu WhatsApp con el mensaje escrito. Lo revisas y lo envías tú: esta página no guarda nada.</p>')
+CAMPOS_CONTACTO = ('<div class="par">\n'
+                   '<div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="err-contacto"></div>\n'
+                   '<div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="err-contacto"></div>\n'
+                   '</div>\n<p class="error" id="err-contacto" hidden>Déjanos un teléfono o un correo para contestarte.</p>\n'
+                   '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">\n'
+                   if FORMULARIO else "")
+BOTON_ENVIAR = "Enviar" if FORMULARIO else "Abrir en el correo"
+CAPTCHA = ('<div class="campo"><div class="h-captcha" data-captcha="true"></div>'
+           '<p class="error" id="err-captcha" hidden>Marca la casilla de verificación para enviar.</p></div>\n'
+           '<script src="https://web3forms.com/client/script.js" async defer></script>\n' if FORMULARIO else "")
+TEXTO_FORM = (" El formulario se envía con Web3Forms, que nos reenvía tu mensaje al correo del estudio. Para evitar envíos masivos, "
+              "antes de enviar hCaptcha comprueba que no eres un programa automático; para eso trata datos técnicos de tu navegador "
+              "y puede usar una cookie propia, solo en la página de contacto." if FORMULARIO else "")
 TEXTO_MEDIR = ("Esta web no usa cookies y no guarda lo que escribes en el formulario. Cuenta las visitas con GoatCounter, "
                "sin cookies y sin identificarte: solo qué páginas se ven y desde dónde se llega." if GOATCOUNTER else
                "Esta web no usa cookies, no mide las visitas y no guarda lo que escribes en el formulario.")
@@ -304,16 +321,16 @@ cuerpo = f'''
 <p><a href="https://wa.me/{E["tel_int"][1:]}">WhatsApp</a></p>
 <address>{E["calle"]}<br>{E["cp"]} {E["municipio"]}<br>{E["provincia"]}</address>
 </div>
-<form id="formulario" novalidate data-correo="{E["correo"]}" data-whatsapp="{E["tel_int"][1:]}">
+<form id="formulario" novalidate data-correo="{E["correo"]}" data-whatsapp="{E["tel_int"][1:]}"{DATA_CLAVE}>
 <h2>Escríbenos</h2>
-<p class="nota">Al pulsar se abre tu correo o tu WhatsApp con el mensaje escrito. Lo revisas y lo envías tú: esta página no guarda nada.</p>
+{NOTA_FORM}
 <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required aria-describedby="err-nombre"><p class="error" id="err-nombre" hidden>Escribe tu nombre.</p></div>
 <div class="par">
 <div class="campo"><label for="asunto">Sobre qué</label><select id="asunto" name="asunto"><option value="">Elige una opción</option><option value="obra-nueva">Obra nueva</option><option value="reforma">Reforma</option><optgroup label="Trámites">{op}</optgroup><option value="otro">Otra cosa</option></select></div>
 <div class="campo"><label for="municipio">Municipio</label><input id="municipio" name="municipio"></div>
 </div>
-<div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="6" required aria-describedby="err-mensaje"></textarea><p class="error" id="err-mensaje" hidden>Cuéntanos en un par de líneas qué necesitas.</p></div>
-<p class="acciones"><button class="boton" type="submit" value="correo">Abrir en el correo</button> <button class="boton claro" type="submit" value="whatsapp">Abrir en WhatsApp</button></p>
+{CAMPOS_CONTACTO}<div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="6" required aria-describedby="err-mensaje"></textarea><p class="error" id="err-mensaje" hidden>Cuéntanos en un par de líneas qué necesitas.</p></div>
+{CAPTCHA}<p class="acciones"><button class="boton" type="submit" value="correo">{BOTON_ENVIAR}</button> <button class="boton claro" type="submit" value="whatsapp">Abrir en WhatsApp</button></p>
 <p id="aviso" role="status"></p>
 <p class="nota">Puedes leer cómo tratamos los datos que nos envíes en <a href="{{p}}privacidad.html">Privacidad</a>.</p>
 <noscript><p>El formulario necesita JavaScript. Puedes escribir directamente a <a href="mailto:{E["correo"]}">{E["correo"]}</a>.</p></noscript>
@@ -347,11 +364,11 @@ pagina("aviso-legal.html", "Aviso legal | Joel Ferre Estudio", "Datos del titula
 
 cuerpo = f'''
 <article class="legal"><h1>Privacidad</h1>
-<p class="grande">{TEXTO_MEDIR}</p>
+<p class="grande">{TEXTO_MEDIR}{TEXTO_FORM}</p>
 <h2>Quién trata tus datos</h2>
 <p>{E["titular"]} ({E["nombre"]}), NIF {E["nif"]}, {E["calle"]}, {E["cp"]} {E["municipio"]}. Correo: <a href="mailto:{E["correo"]}">{E["correo"]}</a>.</p>
 <h2>Qué datos y para qué</h2>
-<p>Los que nos mandes por correo, por teléfono o por WhatsApp: nombre, forma de contacto y lo que cuentes de tu caso. Los usamos para contestarte, preparar un presupuesto y, si nos encargas el trabajo, hacerlo. No los usamos para publicidad.</p>
+<p>Los que nos mandes por el formulario, por correo, por teléfono o por WhatsApp: nombre, forma de contacto y lo que cuentes de tu caso. Los usamos para contestarte, preparar un presupuesto y, si nos encargas el trabajo, hacerlo. No los usamos para publicidad.</p>
 <h2>Con qué base legal</h2>
 <p>Tu petición de información o de presupuesto y, después, el contrato. En las facturas y los expedientes, además, las obligaciones que marca la ley.</p>
 <h2>Cuánto tiempo</h2>

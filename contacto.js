@@ -1,9 +1,9 @@
 /* Formulario de contacto.
-   Hoy compone el mensaje y abre el correo o WhatsApp: la página no envía ni guarda nada.
-   Para conectarlo al programa del estudio, pon en ENVIO la dirección que reciba un POST en JSON
-   y actualiza el texto del formulario y la página de privacidad.
-   El asunto del correo empieza por «Solicitud web:»: con eso el programa del estudio abre una propuesta por hacer. */
-const ENVIO = "";
+   Con clave de Web3Forms (data-clave del formulario, FORMULARIO en contenido.py), «Enviar» manda la consulta al correo
+   del estudio con el asunto «Solicitud web: qué · municipio · teléfono» y responde-a el correo de quien escribe:
+   el programa del estudio la lee y abre una propuesta por hacer. Sin clave, o si el envío falla, se abre el correo.
+   WhatsApp siempre se abre con el mensaje escrito y lo envía quien escribe. */
+const WEB3FORMS = "https://api.web3forms.com/submit";
 
 const f = document.getElementById("formulario");
 const aviso = document.getElementById("aviso");
@@ -29,20 +29,45 @@ f.addEventListener("submit", async ev => {
     municipio: f.municipio.value.trim(),
     mensaje: f.mensaje.value.trim()
   };
-  if (ENVIO) {
+  const porWhatsapp = ev.submitter && ev.submitter.value === "whatsapp";
+  const titulo = d.municipio ? `${d.asunto} · ${d.municipio}` : d.asunto;
+  const cuenta = via => window.goatcounter && window.goatcounter.count &&   // cuenta la consulta (sin datos de quien escribe)
+    window.goatcounter.count({ path: "consulta-" + via, event: true });
+  if (f.dataset.clave && !porWhatsapp) {
+    const tel = f.telefono.value.trim(), correo = f.correo.value.trim();
+    const sinContacto = !tel && !correo;
+    document.getElementById("err-contacto").hidden = !sinContacto;
+    if (sinContacto) { f.telefono.focus(); return; }
+    const captcha = (f.querySelector("[name=h-captcha-response]") || {}).value || "";
+    document.getElementById("err-captcha").hidden = !!captcha;
+    if (!captcha) return;
+    const boton = ev.submitter; if (boton) boton.disabled = true;
+    aviso.textContent = "Enviando…";
+    const datos = {
+      access_key: f.dataset.clave, "h-captcha-response": captcha,
+      subject: "Solicitud web: " + titulo + (tel ? " · " + tel : ""), from_name: d.nombre,
+      ...(correo ? { replyto: correo, email: correo } : {}),
+      Nombre: d.nombre, "Teléfono": tel, Correo: correo, "Sobre qué": d.asunto, Municipio: d.municipio, Mensaje: d.mensaje
+    };
+    const fd = new FormData();
+    for (const [k, v] of Object.entries(datos)) fd.append(k, v);
+    if (f.botcheck.checked) fd.append("botcheck", "on");
     try {
-      const r = await fetch(ENVIO, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
-      if (!r.ok) throw new Error(r.status);
-      aviso.textContent = "Mensaje enviado. Te contestaremos por el medio que nos hayas indicado.";
+      const r = await fetch(WEB3FORMS, { method: "POST", headers: { Accept: "application/json" }, body: fd });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || res.success === false) throw new Error(r.status);
+      cuenta("formulario");
+      aviso.textContent = "Mensaje enviado. Te contestamos en cuanto podamos.";
       f.reset();
       return;
-    } catch { /* si falla el envío, se abre el correo */ }
+    } catch {
+      aviso.textContent = "No se ha podido enviar. Se abre tu correo con el mensaje escrito.";
+    } finally { if (boton) boton.disabled = false; }
   }
-  if (window.goatcounter && window.goatcounter.count)      // cuenta la consulta (sin datos de quien escribe)
-    window.goatcounter.count({ path: "consulta-" + (ev.submitter && ev.submitter.value === "whatsapp" ? "whatsapp" : "correo"), event: true });
-  const titulo = d.municipio ? `${d.asunto} · ${d.municipio}` : d.asunto;
-  const texto = `${d.mensaje}\n\n${d.nombre}`;
-  if (ev.submitter && ev.submitter.value === "whatsapp") {
+  cuenta(porWhatsapp ? "whatsapp" : "correo");
+  const extra = f.telefono ? [f.telefono.value.trim(), f.correo.value.trim()].filter(Boolean).join(" · ") : "";
+  const texto = `${d.mensaje}\n\n${d.nombre}${extra ? "\n" + extra : ""}`;
+  if (porWhatsapp) {
     window.open(`https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent(titulo + "\n\n" + texto)}`, "_blank", "noopener");
     aviso.textContent = "Se ha abierto WhatsApp. Revisa el mensaje y envíalo desde allí.";
   } else {
