@@ -47,7 +47,7 @@ f.addEventListener("submit", async ev => {
       access_key: f.dataset.clave, "h-captcha-response": captcha,
       subject: "Solicitud web: " + titulo + (tel ? " · " + tel : ""), from_name: d.nombre,
       ...(correo ? { replyto: correo, email: correo } : {}),
-      Nombre: d.nombre, "Teléfono": tel, Correo: correo, "Sobre qué": d.asunto, Municipio: d.municipio, Mensaje: d.mensaje
+      Nombre: d.nombre, Telefono: tel, Correo: correo, Tipo: d.asunto, Municipio: d.municipio, Mensaje: d.mensaje
     };
     const fd = new FormData();
     for (const [k, v] of Object.entries(datos)) fd.append(k, v);
