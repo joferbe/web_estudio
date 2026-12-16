@@ -41,16 +41,24 @@
 <p><a href="https://wa.me/34664197230">WhatsApp</a></p>
 <address>C. Virgen de la Misericordia, 38<br>03450 Banyeres de Mariola<br>Alicante</address>
 </div>
-<form id="formulario" novalidate data-correo="joelferreestudio@gmail.com" data-whatsapp="34664197230">
+<form id="formulario" novalidate data-correo="joelferreestudio@gmail.com" data-whatsapp="34664197230" data-clave="1aff5ab4-5c56-4065-8315-90824192988e">
 <h2>Escríbenos</h2>
-<p class="nota">Al pulsar se abre tu correo o tu WhatsApp con el mensaje escrito. Lo revisas y lo envías tú: esta página no guarda nada.</p>
+<p class="nota">Al pulsar «Enviar», el mensaje nos llega por correo y te contestamos por el teléfono o el correo que nos dejes. Si lo prefieres, ábrelo en WhatsApp y envíalo tú.</p>
 <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required aria-describedby="err-nombre"><p class="error" id="err-nombre" hidden>Escribe tu nombre.</p></div>
 <div class="par">
 <div class="campo"><label for="asunto">Sobre qué</label><select id="asunto" name="asunto"><option value="">Elige una opción</option><option value="obra-nueva">Obra nueva</option><option value="reforma">Reforma</option><optgroup label="Trámites"><option value="certificado-energetico">Certificado energético</option><option value="segunda-ocupacion">Segunda ocupación</option><option value="informe-evaluacion-edificio">Informe de evaluación del edificio</option><option value="legalizaciones">Legalizaciones y minimización de impactos</option><option value="licencias">Licencias y declaraciones responsables</option><option value="division-horizontal">División horizontal</option><option value="catastro">Catastro</option><option value="actividades">Actividades</option><option value="subvenciones">Subvenciones</option></optgroup><option value="otro">Otra cosa</option></select></div>
 <div class="campo"><label for="municipio">Municipio</label><input id="municipio" name="municipio"></div>
 </div>
+<div class="par">
+<div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="err-contacto"></div>
+<div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="err-contacto"></div>
+</div>
+<p class="error" id="err-contacto" hidden>Déjanos un teléfono o un correo para contestarte.</p>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="6" required aria-describedby="err-mensaje"></textarea><p class="error" id="err-mensaje" hidden>Cuéntanos en un par de líneas qué necesitas.</p></div>
-<p class="acciones"><button class="boton" type="submit" value="correo">Abrir en el correo</button> <button class="boton claro" type="submit" value="whatsapp">Abrir en WhatsApp</button></p>
+<div class="campo"><div class="h-captcha" data-captcha="true"></div><p class="error" id="err-captcha" hidden>Marca la casilla de verificación para enviar.</p></div>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<p class="acciones"><button class="boton" type="submit" value="correo">Enviar</button> <button class="boton claro" type="submit" value="whatsapp">Abrir en WhatsApp</button></p>
 <p id="aviso" role="status"></p>
 <p class="nota">Puedes leer cómo tratamos los datos que nos envíes en <a href="privacidad.html">Privacidad</a>.</p>
 <noscript><p>El formulario necesita JavaScript. Puedes escribir directamente a <a href="mailto:joelferreestudio@gmail.com">joelferreestudio@gmail.com</a>.</p></noscript>

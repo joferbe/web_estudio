@@ -3,7 +3,7 @@
 DOMINIO = "https://joelferreestudio.com"   # sin barra final
 AREA_CLIENTE_URL = ""                       # cuando exista la visita 3D, pon aquí su dirección: aparecerá al pie
 GOATCOUNTER = "joelferreestudio"                            # código de la cuenta de goatcounter.com (cuenta visitas sin cookies); vacío = sin medir
-FORMULARIO = ""                             # clave de acceso de web3forms.com: el formulario envía la consulta al correo del estudio; vacío = abre el correo o WhatsApp de quien escribe
+FORMULARIO = "1aff5ab4-5c56-4065-8315-90824192988e"                             # clave de acceso de web3forms.com: el formulario envía la consulta al correo del estudio; vacío = abre el correo o WhatsApp de quien escribe
 ACTUALIZADO = "2026-12-15"
 
 ESTUDIO = dict(
