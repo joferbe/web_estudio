@@ -2,6 +2,7 @@
 
 DOMINIO = "https://joelferreestudio.com"   # sin barra final
 AREA_CLIENTE_URL = ""                       # cuando exista la visita 3D, pon aquí su dirección: aparecerá al pie
+GOATCOUNTER = "joelferreestudio"                            # código de la cuenta de goatcounter.com (cuenta visitas sin cookies); vacío = sin medir
 ACTUALIZADO = "2026-12-15"
 
 ESTUDIO = dict(

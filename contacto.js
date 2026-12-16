@@ -38,6 +38,8 @@ f.addEventListener("submit", async ev => {
       return;
     } catch { /* si falla el envío, se abre el correo */ }
   }
+  if (window.goatcounter && window.goatcounter.count)      // cuenta la consulta (sin datos de quien escribe)
+    window.goatcounter.count({ path: "consulta-" + (ev.submitter && ev.submitter.value === "whatsapp" ? "whatsapp" : "correo"), event: true });
   const titulo = d.municipio ? `${d.asunto} · ${d.municipio}` : d.asunto;
   const texto = `${d.mensaje}\n\n${d.nombre}`;
   if (ev.submitter && ev.submitter.value === "whatsapp") {

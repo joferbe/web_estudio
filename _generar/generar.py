@@ -30,6 +30,13 @@ def foto(nombre, alt, sizes="100vw", prioridad=False, clase="", foco=""):
             f'{carga} decoding="async"{estilo}></picture>')
 
 
+MEDIR = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
+         if GOATCOUNTER else "")
+TEXTO_MEDIR = ("Esta web no usa cookies y no guarda lo que escribes en el formulario. Cuenta las visitas con GoatCounter, "
+               "sin cookies y sin identificarte: solo qué páginas se ven y desde dónde se llega." if GOATCOUNTER else
+               "Esta web no usa cookies, no mide las visitas y no guarda lo que escribes en el formulario.")
+
+
 def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-antiguo-local-a-vivienda-salon.jpg",
            clase="", migas=None, datos=None, indexar=True, cabeza=""):
     p = "../" * ruta.count("/")
@@ -68,7 +75,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-antiguo-local-a-
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
 <link rel="stylesheet" href="{p}estilo.css">
-{cabeza}{ld}</head>
+{cabeza}{MEDIR}{ld}</head>
 <body{f' class="{clase}"' if clase else ""}>
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cabecera">
@@ -340,7 +347,7 @@ pagina("aviso-legal.html", "Aviso legal | Joel Ferre Estudio", "Datos del titula
 
 cuerpo = f'''
 <article class="legal"><h1>Privacidad</h1>
-<p class="grande">Esta web no usa cookies, no mide las visitas y no guarda lo que escribes en el formulario.</p>
+<p class="grande">{TEXTO_MEDIR}</p>
 <h2>Quién trata tus datos</h2>
 <p>{E["titular"]} ({E["nombre"]}), NIF {E["nif"]}, {E["calle"]}, {E["cp"]} {E["municipio"]}. Correo: <a href="mailto:{E["correo"]}">{E["correo"]}</a>.</p>
 <h2>Qué datos y para qué</h2>
@@ -354,7 +361,7 @@ cuerpo = f'''
 <p>La web está alojada en GitHub Pages. GitHub puede registrar la dirección IP de las visitas por seguridad, como cualquier servidor.</p>
 <h2>Tus derechos</h2>
 <p>Puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o pedir una copia para llevártela. Basta con un correo a <a href="mailto:{E["correo"]}">{E["correo"]}</a>. Si crees que no lo hemos atendido bien, puedes reclamar ante la Agencia Española de Protección de Datos, en <a href="https://www.aepd.es">aepd.es</a>.</p></article>'''
-pagina("privacidad.html", "Privacidad | Joel Ferre Estudio", "Cómo trata Joel Ferre Estudio los datos que recibe. Web sin cookies ni medición de visitas.", cuerpo)
+pagina("privacidad.html", "Privacidad | Joel Ferre Estudio", "Cómo trata Joel Ferre Estudio los datos que recibe. Web sin cookies" + ("." if GOATCOUNTER else " ni medición de visitas."), cuerpo)
 
 cuerpo = '''
 <div class="titular perdida"><h1>Esta página no existe</h1>
