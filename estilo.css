@@ -43,12 +43,13 @@ main{flex:1 0 auto;width:100%}
 .portada-pie{position:absolute;z-index:1;left:var(--lado);bottom:1.5rem;background:#fff;color:var(--tinta);padding:.55rem .9rem;text-decoration:none;font-size:.95rem;line-height:1.4;max-width:calc(100% - 2*var(--lado))}
 .portada-pie:hover{text-decoration:underline}
 
-.presentacion{display:grid;grid-template-columns:7fr 4fr;gap:2rem clamp(2rem,8vw,8rem);align-items:end;padding:var(--aire) var(--lado)}
+.presentacion{display:grid;grid-template-columns:minmax(0,58rem);gap:1.75rem;padding:var(--aire) var(--lado)}
+.presentacion p:not(.grande){max-width:36rem}
 .presentacion .grande{font-size:clamp(1.75rem,3.9vw,3.4rem);line-height:1.18;letter-spacing:-.015em}
 
 /* Proyectos */
 .obras{padding:0 0 var(--aire)}
-.obras>h2{padding:0 var(--lado) 2rem}
+.obras>h2{padding:0 var(--lado) clamp(2rem,4vw,3.5rem)}
 .reja{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3rem,6vw,6rem) clamp(1.25rem,4vw,4rem)}
 .obra{text-decoration:none;align-self:start}
 .obra picture{overflow:hidden}

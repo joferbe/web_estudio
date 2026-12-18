@@ -30,6 +30,12 @@ def foto(nombre, alt, sizes="100vw", prioridad=False, clase="", foco=""):
             f'{carga} decoding="async"{estilo}></picture>')
 
 
+# Seguridad: solo se cargan cosas de la propia web, del contador (GoatCounter) y del formulario (Web3Forms y hCaptcha).
+CSP = ("default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; "
+       "script-src 'self' https://gc.zgo.at https://web3forms.com https://js.hcaptcha.com https://*.hcaptcha.com; "
+       "style-src 'self' 'unsafe-inline' https://*.hcaptcha.com; img-src 'self' data: https://*.goatcounter.com https://*.hcaptcha.com; "
+       "connect-src 'self' https://api.web3forms.com https://*.goatcounter.com https://*.hcaptcha.com; "
+       "frame-src https://*.hcaptcha.com; font-src 'self'; upgrade-insecure-requests")
 MEDIR = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
          if GOATCOUNTER else "")
 DATA_CLAVE = f' data-clave="{FORMULARIO}"' if FORMULARIO else ""
@@ -91,6 +97,8 @@ def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-antiguo-local-a-
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="{p}estilo.css">
 {cabeza}{MEDIR}{ld}</head>
 <body{f' class="{clase}"' if clase else ""}>
@@ -169,7 +177,7 @@ inicio = f'''
 <div class="reja">
 {tarjeta(por["vivienda-nueva-con-patio"], "grande-izq", "(max-width: 800px) 100vw, 66vw", 1)}
 {tarjeta(por["cubierta-pista-escolar"], "chica-der", "(max-width: 800px) 100vw, 30vw", 3)}
-{tarjeta(por["cubierta-casas-de-campo"], "entera", "100vw")}
+{tarjeta(por["reforma-con-terraza"], "entera", "100vw")}
 </div>
 <p class="mas"><a class="enlace" href="{{p}}proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p>
 </section>
