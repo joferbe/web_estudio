@@ -177,7 +177,7 @@ inicio = f'''
 <div class="reja">
 {tarjeta(por["vivienda-nueva-con-patio"], "grande-izq", "(max-width: 800px) 100vw, 66vw", 1)}
 {tarjeta(por["cubierta-pista-escolar"], "chica-der", "(max-width: 800px) 100vw, 30vw", 3)}
-{tarjeta(por["reforma-con-terraza"], "entera", "100vw")}
+{tarjeta(por["cubierta-casas-de-campo"], "entera", "100vw")}
 </div>
 <p class="mas"><a class="enlace" href="{{p}}proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p>
 </section>
