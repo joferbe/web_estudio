@@ -219,7 +219,7 @@ cuerpo = f'''
 </div></div>'''
 pagina("proyectos.html", "Proyectos de arquitectura | Joel Ferre Estudio",
        "Viviendas, reformas, cambios de uso y cubiertas proyectadas por Joel Ferre Estudio en Banyeres de Mariola y Beneixama.",
-       cuerpo, "proyectos", og="og-antiguo-local-a-vivienda-exterior.jpg",
+       cuerpo, "proyectos", og="og-local-vivienda-comedor.jpg",
        migas=[("Inicio", ""), ("Proyectos", "proyectos.html")])
 
 for i, s in enumerate(orden):

@@ -63,8 +63,7 @@ PROYECTOS = [
             "Dentro hay pocos materiales: paredes claras, suelo de gres rojizo en piezas grandes y una cocina de roble con encimera de piedra clara.",
         ],
         galeria=[
-            ("antiguo-local-a-vivienda-exterior", "Render de un volumen blanco con la esquina vaciada para formar una terraza", "", "ancha"),
-            ("local-vivienda-comedor", "Render del comedor con mesa redonda, la cocina de roble al fondo y el estar junto a las ventanas", "Comedor, cocina y estar", "ancha"),
+            ("local-vivienda-comedor", "Render del comedor con mesa redonda, la cocina de roble al fondo y el estar junto a las ventanas", "", "ancha"),
             ("local-vivienda-cocina", "Render de la cocina de roble con isla de encimera clara junto a la puerta de la terraza", "Cocina", "media"),
             ("local-vivienda-estar", "Render del estar con sofá claro, suelo rojizo y salida a la terraza", "Estar", "media"),
             ("local-vivienda-terraza", "Render de la terraza con dos tumbonas de madera y la sierra al fondo", "Terraza en la esquina", "ancha"),
