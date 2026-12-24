@@ -25,7 +25,7 @@ ESTUDIO = dict(
 PROYECTOS = [
     dict(
         slug="reforma-con-terraza", obra="reforma",
-        portada=False, og="reforma-con-terraza-pueblo",   # sin foto de portada hasta tener las del final: sale en la lista «En obra»
+        portada=False, og="reforma-con-terraza-pueblo",   # sin foto de portada hasta tener las del final: sale en la lista «Durante la obra»
         tramites=['licencias', 'subvenciones'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda entre medianeras con terraza",
         lugar="Banyeres de Mariola",
@@ -116,6 +116,31 @@ PROYECTOS = [
             ("cubierta-tres-casas-tejado", "Tejado nuevo de teja curva sobre un muro de color teja, con un lilo en flor delante", "Teja curva sobre la cubierta nueva", "ancha"),
             ("cubierta-tres-casas-interior", "Interior de la planta alta con vigas de acero y panel blanco vistos en el techo", "La estructura, vista desde dentro", "media"),
             ("cubierta-tres-casas-muro", "Viga de acero inclinada sobre un muro antiguo de ladrillo", "Viga nueva sobre el muro de ladrillo", "media"),
+        ],
+    ),
+    dict(
+        slug="cubierta-de-rollizos", obra="reforma",
+        portada=False, og="cubierta-casas-de-campo-luz",   # no hay foto con la teja ya colocada: sale en la lista, sin portada
+        tramites=['licencias'],   # trámites que se enlazan al final de la ficha
+        nombre="Cubierta nueva en una casa de campo",
+        lugar="Banyeres de Mariola",
+        tipo="Sustitución parcial de cubierta",
+        trabajo="Proyecto y dirección de obra",
+        imagenes_son="Fotografías de antes y durante la obra",
+        estado="Obra terminada en 2024",
+        foco="50% 30%",
+        resumen="Se cambian los rollizos de madera por un forjado nuevo y se aprovecha la teja vieja.",
+        texto=[
+            "La parte de cubierta que se cambió era de rollizos de madera. Se desmontó y se hizo un forjado inclinado de viguetas de hormigón y bovedilla aislante, con una capa de hormigón armado encima.",
+            "La teja curva se apartó y se apiló para volver a colocarla, mezclada con piezas nuevas.",
+        ],
+        galeria=[
+            ("cubierta-casas-de-campo-antes", "Techo de rollizos de madera a medio desmontar, con el sol entrando por el hueco", "Antes: la cubierta de rollizos, al empezar a desmontarla", "ancha"),
+            ("cubierta-casas-de-campo-viguetas", "Viguetas de hormigón y bovedillas de poliestireno sobre el muro", "Viguetas y bovedilla aislante", "media"),
+            ("cubierta-casas-de-campo-mallazo", "Mallazo de acero sobre el forjado inclinado antes de hormigonar", "Mallazo antes de hormigonar", "media"),
+            ("cubierta-casas-de-campo-conjunto", "Tejas apiladas sobre la cubierta nueva, con los tejados vecinos y la sierra al fondo", "Después: la cubierta nueva, con la teja lista para colocar", "ancha"),
+            ("cubierta-casas-de-campo-luz", "Sombra de los rollizos de madera sobre las paredes blancas", "La sombra de los rollizos, durante el desmontaje", "media"),
+            ("cubierta-casas-de-campo-tejas", "Montones de teja curva antigua y nueva sobre la placa impermeable", "Teja recuperada y teja nueva", "media"),
         ],
     ),
     dict(
@@ -449,7 +474,7 @@ OBRAS = [
             ("¿Hay ayudas?", "Depende de las convocatorias abiertas y de la obra. Conviene mirarlo antes de empezar, porque algunas no admiten obras ya iniciadas."),
         ],
         pide="Mándanos unas fotos y cuéntanos qué te gustaría cambiar. Te decimos qué permiso lleva y te pasamos un presupuesto de nuestro trabajo.",
-        ejemplos=["reforma-de-un-piso", "reforma-con-terraza"],
+        ejemplos=["reforma-de-un-piso", "reforma-con-terraza", "cubierta-de-rollizos"],
         tramites=["licencias", "subvenciones", "certificado-energetico"],
     ),
     dict(

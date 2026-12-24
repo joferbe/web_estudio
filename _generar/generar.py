@@ -167,7 +167,7 @@ def en_obra(ps):
         return ""
     filas = "".join(f'<li><a href="{{p}}proyectos/{p["slug"]}.html"><span class="caso">{e(p["nombre"])}</span>'
                     f'<span class="tramite">{e(p["tipo"])}. Ver las fotos de la obra</span></a></li>' for p in ps)
-    return f'<section><h2>En obra</h2><ul class="casos">{filas}</ul></section>'
+    return f'<section><h2>Durante la obra</h2><ul class="casos">{filas}</ul></section>'
 
 
 def lista_tramites():
@@ -245,7 +245,7 @@ pagina("index.html", "Joel Ferre Estudio | Arquitecto en Banyeres de Mariola (Al
 # ---------- Proyectos ----------
 ritmo = ["entera", "entera", "izq", "der", "entera"]   # una por cada proyecto con portada
 orden = ["antiguo-local-a-vivienda", "reforma-de-un-piso", "cubierta-casas-de-campo", "vivienda-nueva-con-patio", "cubierta-pista-escolar",
-         "reforma-con-terraza"]
+         "reforma-con-terraza", "cubierta-de-rollizos"]
 con_foto = [s for s in orden if por[s].get("portada", True)]
 tam = {"entera": "100vw", "izq": "(max-width: 800px) 100vw, 58vw", "der": "(max-width: 800px) 100vw, 38vw",
        "der2": "(max-width: 800px) 100vw, 38vw", "izq2": "(max-width: 800px) 100vw, 58vw"}
