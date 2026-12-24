@@ -24,7 +24,7 @@ ESTUDIO = dict(
 # imagen: (archivo, texto alternativo, pie). formato: 'ancha' ocupa todo el ancho; 'media' va de dos en dos.
 PROYECTOS = [
     dict(
-        slug="reforma-con-terraza",
+        slug="reforma-con-terraza", obra="reforma",
         tramites=['licencias', 'subvenciones'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda entre medianeras con terraza",
         lugar="Banyeres de Mariola",
@@ -47,7 +47,7 @@ PROYECTOS = [
         ],
     ),
     dict(
-        slug="antiguo-local-a-vivienda",
+        slug="antiguo-local-a-vivienda", obra="cambio-de-uso",
         tramites=['licencias', 'catastro'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda en un antiguo local",
         lugar="Banyeres de Mariola",
@@ -72,7 +72,7 @@ PROYECTOS = [
         ],
     ),
     dict(
-        slug="reforma-de-un-piso",
+        slug="reforma-de-un-piso", obra="reforma",
         tramites=['licencias', 'subvenciones'],   # trámites que se enlazan al final de la ficha
         nombre="Reforma de un piso",
         lugar="Banyeres de Mariola",
@@ -95,7 +95,7 @@ PROYECTOS = [
         ],
     ),
     dict(
-        slug="cubierta-casas-de-campo",
+        slug="cubierta-casas-de-campo", obra="reforma",
         tramites=['licencias', 'legalizaciones'],   # trámites que se enlazan al final de la ficha
         nombre="Cubierta de tres casas de campo",
         lugar="Banyeres de Mariola",
@@ -118,7 +118,7 @@ PROYECTOS = [
         ],
     ),
     dict(
-        slug="vivienda-nueva-con-patio",
+        slug="vivienda-nueva-con-patio", obra="obra-nueva",
         tramites=['licencias', 'catastro'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda nueva con patio",
         lugar="Banyeres de Mariola",
@@ -160,7 +160,7 @@ PROYECTOS = [
         ],
     ),
     dict(
-        slug="cubierta-metalica",
+        slug="cubierta-metalica", obra="reforma",
         tramites=['licencias', 'informe-evaluacion-edificio'],   # trámites que se enlazan al final de la ficha
         nombre="Cubierta nueva en una casa de pueblo",
         lugar="Beneixama",
@@ -434,5 +434,109 @@ TRAMITES = [
             "El informe de evaluación del edificio, si ya está hecho.",
         ],
         pide="Cuéntanos la obra. Si no hay ninguna convocatoria abierta que te sirva, te lo decimos. Nadie puede garantizar una ayuda: la concede la administración.",
+    ),
+]
+
+# Páginas de cada tipo de obra. ejemplos y tramites llevan los slug de PROYECTOS y TRAMITES.
+OBRAS = [
+    dict(
+        slug="reforma", titulo="Reforma de viviendas en Banyeres de Mariola",
+        nombre="Reforma de vivienda", situacion="Quiero reformar mi casa o mi piso",
+        descripcion="Proyecto y dirección de obra para reformar casas y pisos en Banyeres de Mariola y los pueblos de al lado: distribución, cubiertas, estructura y aislamiento.",
+        entrada="Desde cambiar la distribución de un piso hasta rehacer por dentro una casa entre medianeras.",
+        casos=[
+            "Cambiar la distribución: abrir la cocina al salón, ganar un baño o mover dormitorios.",
+            "Hacer una cubierta nueva, con aislamiento y sin goteras.",
+            "Reforzar o cambiar forjados y vigas.",
+            "Aislar, cambiar ventanas y renovar la electricidad, el agua o la calefacción.",
+        ],
+        incluye=[
+            "Visita, medición de la casa y planos de cómo está ahora.",
+            "Propuesta de distribución en tres dimensiones, para verla antes de decidir.",
+            "Planos, memoria y mediciones para que los constructores den precio sobre lo mismo.",
+            "Licencia o declaración responsable, según la obra.",
+            "Dirección de obra, si la encargas o la obra la exige.",
+        ],
+        necesitamos=[
+            "Fotos de la casa y los planos que tengas, aunque sean viejos.",
+            "Qué quieres cambiar y qué no se toca.",
+            "Hasta dónde quieres gastar. Con esa cifra se ajusta la propuesta desde el principio.",
+        ],
+        preguntas=[
+            ("¿Necesito licencia para reformar?", "Muchas reformas van con declaración responsable: si está completa, se puede empezar al presentarla. En un edificio catalogado, la obra necesita licencia cuando afecta a su valor patrimonial."),
+            ("¿Y si se toca la estructura?", "Suele bastar una declaración responsable, pero acompañada de una certificación de un colegio profesional o de una entidad autorizada. También hace falta un proyecto."),
+            ("Vivo en un bloque. ¿Tengo que avisar a la comunidad?", "Sí, antes de empezar. Dentro de tu piso puedes hacer obras si no afectan a la seguridad, a la estructura general ni al aspecto exterior del edificio. Si tocan la estructura o elementos comunes, hace falta el acuerdo de la comunidad."),
+            ("¿Hay ayudas?", "Depende de las convocatorias abiertas y de la obra. Conviene mirarlo antes de empezar, porque algunas no admiten obras ya iniciadas."),
+        ],
+        pide="Mándanos unas fotos y cuéntanos qué te gustaría cambiar. Te decimos qué permiso lleva y te pasamos un presupuesto de nuestro trabajo.",
+        ejemplos=["reforma-de-un-piso", "reforma-con-terraza"],
+        tramites=["licencias", "subvenciones", "certificado-energetico"],
+    ),
+    dict(
+        slug="obra-nueva", titulo="Construir una casa en Banyeres de Mariola",
+        nombre="Obra nueva", situacion="Quiero hacerme una casa",
+        descripcion="Proyecto y dirección de obra de viviendas nuevas en Banyeres de Mariola y los pueblos de al lado, desde la consulta de la parcela hasta la primera ocupación.",
+        entrada="Una casa pensada para su parcela y para quien va a vivir en ella, desde la primera consulta hasta que entras.",
+        casos=[
+            "Tienes un solar en el pueblo, también entre medianeras.",
+            "Tienes una casa vieja y no sabes si conviene reformarla o hacerla de nuevo.",
+            "Vas a comprar un terreno y quieres saber antes qué se puede construir.",
+        ],
+        incluye=[
+            "Consulta de las normas: altura, superficie construible, retranqueos y uso.",
+            "Anteproyecto en tres dimensiones, para recorrer la casa antes de cerrarla.",
+            "Proyecto básico y de ejecución, con estructura, instalaciones, mediciones y presupuesto.",
+            "Solicitud de la licencia y respuesta a los requerimientos.",
+            "Dirección de obra y papeles del final: certificado, primera ocupación y Catastro.",
+        ],
+        necesitamos=[
+            "Dirección o referencia catastral de la parcela.",
+            "Escritura o nota simple, si ya es tuya.",
+            "Cómo vivís: cuántos sois, qué echáis en falta y qué os sobra en la casa de ahora.",
+            "El presupuesto con el que contáis para la obra.",
+        ],
+        preguntas=[
+            ("¿Cuánto tarda la licencia?", "La ley valenciana da al ayuntamiento dos meses para resolver la de una casa nueva. Si pide documentos o hacen falta informes de otras administraciones, se alarga."),
+            ("¿Puedo empezar si el ayuntamiento no contesta?", "No. En una casa nueva, si pasa el plazo sin respuesta, la licencia se entiende denegada."),
+            ("¿Qué técnicos hacen falta?", "Un arquitecto para el proyecto y la dirección de obra, y un arquitecto técnico que dirija la ejecución y controle la calidad de lo que se construye."),
+            ("¿Es obligatorio el seguro decenal?", "Quien se hace una única casa para vivir en ella no está obligado a contratarlo. Si la vende antes de diez años, tendrá que asegurar el tiempo que falte, salvo que se pacte otra cosa con quien compra."),
+            ("¿Puedo construir en el campo?", "A veces, con condiciones mucho más estrictas que en el pueblo. Hay que mirar la parcela concreta antes de comprar o de dibujar nada."),
+        ],
+        pide="Dinos dónde está la parcela. Lo primero es ver qué permite la norma, y eso se sabe antes de encargar el proyecto.",
+        ejemplos=["vivienda-nueva-con-patio"],
+        tramites=["licencias", "catastro", "division-horizontal"],
+    ),
+    dict(
+        slug="cambio-de-uso", titulo="Cambio de uso de local a vivienda en Banyeres",
+        nombre="Cambio de uso de local a vivienda", situacion="Tengo un local y quiero vivir en él",
+        descripcion="Convertir un local en vivienda en Banyeres de Mariola: comprobación de la norma, proyecto, declaración responsable, obra, primera ocupación y Catastro.",
+        entrada="Un local cerrado puede ser una casa, si la norma lo permite y le entra luz suficiente. Es lo primero que comprobamos.",
+        casos=[
+            "Tienes un bajo comercial, un almacén o un taller sin uso.",
+            "Vas a comprar un local para vivir y quieres saber antes si se puede.",
+            "El local ya se usa como vivienda, pero en los papeles sigue siendo un local.",
+        ],
+        incluye=[
+            "Comprobación previa: normas del municipio, comunidad de vecinos, superficie, altura y ventanas.",
+            "Medición y planos del estado actual.",
+            "Proyecto con la distribución nueva, el aislamiento y las instalaciones.",
+            "Declaración responsable en el ayuntamiento, con la certificación que exige la ley.",
+            "Dirección de obra, primera ocupación y declaración en Catastro.",
+        ],
+        necesitamos=[
+            "Dirección o referencia catastral del local.",
+            "Fotos de dentro y de la fachada.",
+            "Escritura o nota simple.",
+            "Estatutos de la comunidad, si está en un edificio con más propietarios.",
+        ],
+        preguntas=[
+            ("¿Se puede en cualquier local?", "No. Depende de la zona, del edificio y del propio local. Los problemas más habituales son la falta de luz natural, la altura y no poder abrir ventanas."),
+            ("¿Qué medidas tiene que cumplir?", "La norma valenciana de diseño, la DC-09, pide para una vivienda 30 m² útiles y 2,50 m de altura libre, que puede bajar a 2,20 m en baños, cocinas y pasillos. Además, los dormitorios, el salón y la cocina necesitan ventana. Las normas del municipio pueden pedir más."),
+            ("¿Necesito permiso de los vecinos?", "Hay que leer el título y los estatutos, por si ponen límites al uso. Si la obra toca la estructura o elementos comunes, como la fachada, hace falta el acuerdo de la comunidad."),
+            ("¿Qué permiso lleva?", "En general, una declaración responsable acompañada de una certificación de un colegio profesional o de una entidad autorizada. Si el edificio está catalogado, puede hacer falta licencia."),
+        ],
+        pide="Mándanos la dirección, unas fotos y la altura del techo. Con eso ya se ve si hay algo que lo impida.",
+        ejemplos=["antiguo-local-a-vivienda"],
+        tramites=["licencias", "catastro", "division-horizontal", "certificado-energetico"],
     ),
 ]

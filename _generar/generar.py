@@ -167,6 +167,29 @@ def lista_tramites():
     return f'<ul class="casos">{filas}</ul>'
 
 
+def lista_obras():
+    return ('<ul class="casos">' + "".join(f'<li><a href="{{p}}obras/{o["slug"]}.html"><span class="caso">{e(o["situacion"])}</span>'
+            f'<span class="tramite">{e(o["nombre"])}</span></a></li>' for o in OBRAS) + "</ul>")
+
+
+def lista(xs):
+    return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
+
+
+def bloque_preguntas(pares):
+    if not pares:
+        return ""
+    dudas = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in pares)
+    return f'<section><h2>Preguntas frecuentes</h2><div class="prosa">{dudas}</div></section>'
+
+
+def servicio(nombre, descripcion, ruta):
+    return {"@context": "https://schema.org", "@type": "Service", "name": nombre, "serviceType": nombre,
+            "description": descripcion, "url": f"{DOMINIO}/{ruta}",
+            "provider": {"@id": f"{DOMINIO}/#estudio", "@type": "ProfessionalService", "name": E["nombre"],
+                         "telephone": E["tel_int"], "address": NEGOCIO["address"]}}
+
+
 # ---------- Inicio ----------
 por = {p["slug"]: p for p in PROYECTOS}
 portada = por["antiguo-local-a-vivienda"]
@@ -189,6 +212,11 @@ inicio = f'''
 {tarjeta(por["cubierta-casas-de-campo"], "entera", "100vw")}
 </div>
 <p class="mas"><a class="enlace" href="{{p}}proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p>
+</section>
+<section class="tramites" aria-labelledby="t-tipos">
+<div class="tramites-cab"><h2 id="t-tipos">Obras</h2>
+<p>Qué se puede hacer, qué incluye nuestro trabajo y las dudas que más se repiten.</p></div>
+{lista_obras()}
 </section>
 <section class="tramites" aria-labelledby="t-tramites">
 <div class="tramites-cab"><h2 id="t-tramites">Trámites</h2>
@@ -253,9 +281,11 @@ for i, s in enumerate(orden):
 <nav class="siguiente" aria-label="Otros proyectos"><a href="{{p}}proyectos/{sig["slug"]}.html"><span>Siguiente proyecto</span><strong>{e(sig["nombre"])}</strong></a>
 <a class="enlace" href="{{p}}proyectos.html">Todos los proyectos</a></nav>'''
     nombres = {t["slug"]: t["nombre"] for t in TRAMITES}
+    tipo = next((o for o in OBRAS if o["slug"] == p.get("obra")), None)
+    suya = f'<li><a href="{{p}}obras/{tipo["slug"]}.html">{e(tipo["nombre"])}</a></li>' if tipo else ""
     enlaces = "".join(f'<li><a href="{{p}}tramites/{x}.html">{e(nombres[x])}</a></li>' for x in p["tramites"])
     cuerpo += f'''
-<nav class="otros" aria-labelledby="rel-t"><h2 id="rel-t">Trámites para una obra como esta</h2><ul>{enlaces}</ul></nav>'''
+<nav class="otros" aria-labelledby="rel-t"><h2 id="rel-t">{"Una obra como esta" if tipo else "Trámites para una obra como esta"}</h2><ul>{suya}{enlaces}</ul></nav>'''
     og = f"og-{img}.jpg"
     assert (RAIZ / "img" / og).exists(), og
     pagina(f"proyectos/{s}.html", f'{p["nombre"]}, {p["lugar"]} | Joel Ferre Estudio',
@@ -275,7 +305,6 @@ pagina("tramites.html", "Trámites de vivienda, obras y locales | Joel Ferre Est
        cuerpo, "tramites", migas=[("Inicio", ""), ("Trámites", "tramites.html")])
 
 for i, t in enumerate(TRAMITES):
-    lista = lambda xs: "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
     otros = "".join(f'<li><a href="{{p}}tramites/{o["slug"]}.html">{e(o["nombre"])}</a></li>' for o in TRAMITES if o is not t)
     imagen = ""
     if t.get("imagen"):
@@ -283,10 +312,7 @@ for i, t in enumerate(TRAMITES):
         imagen = f'<figure class="tramite-foto">{foto(n, a, "(max-width: 800px) 100vw, 62vw")}<figcaption>{e(pie)}</figcaption></figure>'
     wa = whatsapp(f'Hola. Quería preguntar por: {t["nombre"].lower()}. ')
     formulario = f'contacto.html?tramite={t["slug"]}'
-    preguntas = ""
-    if t.get("preguntas"):
-        dudas = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in t["preguntas"])
-        preguntas = f'<section><h2>Preguntas frecuentes</h2><div class="prosa">{dudas}</div></section>'
+    preguntas = bloque_preguntas(t.get("preguntas"))
     cuerpo = f'''
 <article class="hoja">
 <header><p class="situacion">{e(t["situacion"])}</p><h1>{e(t["nombre"])}</h1><p class="grande">{e(t["entrada"])}</p>
@@ -300,13 +326,40 @@ for i, t in enumerate(TRAMITES):
 <p class="acciones"><a class="boton" href="{{p}}contacto.html?tramite={t["slug"]}">Pedirlo por correo</a> <a class="enlace" href="{wa}">WhatsApp</a> <a class="enlace" href="tel:{E["tel_int"]}">{E["telefono"]}</a></p></div></section>
 </article>
 <nav class="otros" aria-labelledby="otros-t"><h2 id="otros-t">Otros trámites</h2><ul>{otros}</ul></nav>'''
-    servicio = {"@context": "https://schema.org", "@type": "Service", "name": t["nombre"], "serviceType": t["nombre"],
-                "description": t["descripcion"], "url": f'{DOMINIO}/tramites/{t["slug"]}.html',
-                "provider": {"@id": f"{DOMINIO}/#estudio", "@type": "ProfessionalService", "name": E["nombre"],
-                             "telephone": E["tel_int"], "address": NEGOCIO["address"]}}
     pagina(f'tramites/{t["slug"]}.html', f'{t["titulo"]} | Joel Ferre Estudio', t["descripcion"], cuerpo,
-           "tramites", contacto=(wa, formulario), datos=[servicio], og="og-forjado-de-rollizos.jpg" if t.get("imagen") else "og-local-vivienda-comedor.jpg",
+           "tramites", contacto=(wa, formulario), datos=[servicio(t["nombre"], t["descripcion"], f'tramites/{t["slug"]}.html')], og="og-forjado-de-rollizos.jpg" if t.get("imagen") else "og-local-vivienda-comedor.jpg",
            migas=[("Inicio", ""), ("Trámites", "tramites.html"), (t["nombre"], f'tramites/{t["slug"]}.html')])
+
+# ---------- Obras ----------
+for o in OBRAS:
+    ruta = f'obras/{o["slug"]}.html'
+    wa = whatsapp(f'Hola. Quería preguntar por: {o["nombre"].lower()}. ')
+    formulario = f'contacto.html?tramite={o["slug"]}'
+    clases = ["izq", "der"] if len(o["ejemplos"]) == 2 else ["entera"]
+    ejemplos = "".join(tarjeta(por[s], k, tam[k]) for s, k in zip(o["ejemplos"], clases, strict=True))
+    nombres = {t["slug"]: t["nombre"] for t in TRAMITES}
+    enlaces = "".join(f'<li><a href="{{p}}tramites/{x}.html">{e(nombres[x])}</a></li>' for x in o["tramites"])
+    enlaces += "".join(f'<li><a href="{{p}}obras/{x["slug"]}.html">{e(x["nombre"])}</a></li>' for x in OBRAS if x is not o)
+    cuerpo = f'''
+<article class="hoja">
+<header><p class="situacion">{e(o["situacion"])}</p><h1>{e(o["nombre"])}</h1><p class="grande">{e(o["entrada"])}</p>
+<p class="acciones"><a class="boton" href="{{p}}{formulario}">Pedir presupuesto</a> <a class="enlace" href="{wa}">WhatsApp</a></p></header>
+<section><h2>Cuándo encaja</h2>{lista(o["casos"])}</section>
+<section><h2>Qué incluye</h2>{lista(o["incluye"])}</section>
+</article>
+<section class="obras" aria-labelledby="t-ejemplos"><h2 id="t-ejemplos">{"Proyectos del estudio" if len(o["ejemplos"]) > 1 else "Un proyecto del estudio"}</h2>
+<div class="reja">{ejemplos}</div></section>
+<div class="hoja">
+<section><h2>Qué necesitamos de ti</h2>{lista(o["necesitamos"])}</section>
+{bloque_preguntas(o["preguntas"])}
+<section><h2>Cómo empezar</h2><div><p>{e(o["pide"])}</p>
+<p class="acciones"><a class="boton" href="{{p}}{formulario}">Escribir al estudio</a> <a class="enlace" href="{wa}">WhatsApp</a> <a class="enlace" href="tel:{E["tel_int"]}">{E["telefono"]}</a></p></div></section>
+</div>
+<nav class="otros" aria-labelledby="otros-t"><h2 id="otros-t">También te puede servir</h2><ul>{enlaces}</ul></nav>'''
+    og = f'og-{por[o["ejemplos"][0]]["galeria"][0][0]}.jpg'
+    assert (RAIZ / "img" / og).exists(), og
+    pagina(ruta, f'{o["titulo"]} | Joel Ferre Estudio', o["descripcion"], cuerpo, contacto=(wa, formulario), og=og,
+           datos=[servicio(o["nombre"], o["descripcion"], ruta)], migas=[("Inicio", ""), (o["nombre"], ruta)])
 
 # ---------- Estudio ----------
 cuerpo = f'''
@@ -328,7 +381,7 @@ cuerpo = f'''
 <figure class="franja alta">{foto("cubierta-casas-de-campo-luz", "Sombra de los rollizos de una cubierta a medio desmontar sobre muros encalados", "100vw", foco="50% 25%")}<figcaption>Cubierta de tres casas de campo, durante la obra</figcaption></figure>
 <section class="dos">
 <h2>Qué hacemos</h2>
-<div class="prosa"><p>Obra nueva y reforma de viviendas. Cambios de uso de local a vivienda. Cubiertas y refuerzos de estructura. Edificios y espacios públicos pequeños. Cálculo de estructura e instalaciones. Presupuestos y dirección de obra.</p>
+<div class="prosa"><p><a href="{{p}}obras/obra-nueva.html">Obra nueva</a> y <a href="{{p}}obras/reforma.html">reforma de viviendas</a>. <a href="{{p}}obras/cambio-de-uso.html">Cambios de uso de local a vivienda</a>. Cubiertas y refuerzos de estructura. Edificios y espacios públicos pequeños. Cálculo de estructura e instalaciones. Presupuestos y dirección de obra.</p>
 <p>Y todos los <a href="{{p}}tramites.html">trámites</a> que rodean a un edificio, también si no hay obra de por medio.</p></div>
 </section>
 <section class="cierre"><h2>Pásate o escríbenos</h2><p>{E["calle"]}, {E["municipio"]}. Mejor si avisas antes: a menudo estamos en obra.</p>
@@ -354,7 +407,7 @@ cuerpo = f'''
 {NOTA_FORM}
 <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required aria-describedby="err-nombre"><p class="error" id="err-nombre" hidden>Escribe tu nombre.</p></div>
 <div class="par">
-<div class="campo"><label for="asunto">Sobre qué</label><select id="asunto" name="asunto"><option value="">Elige una opción</option><option value="obra-nueva">Obra nueva</option><option value="reforma">Reforma</option><optgroup label="Trámites">{op}</optgroup><option value="otro">Otra cosa</option></select></div>
+<div class="campo"><label for="asunto">Sobre qué</label><select id="asunto" name="asunto"><option value="">Elige una opción</option><option value="obra-nueva">Obra nueva</option><option value="reforma">Reforma</option><option value="cambio-de-uso">Cambio de uso de local a vivienda</option><optgroup label="Trámites">{op}</optgroup><option value="otro">Otra cosa</option></select></div>
 <div class="campo"><label for="municipio">Municipio</label><input id="municipio" name="municipio"></div>
 </div>
 {CAMPOS_CONTACTO}<div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="6" required aria-describedby="err-mensaje"></textarea><p class="error" id="err-mensaje" hidden>Cuéntanos en un par de líneas qué necesitas.</p></div>
