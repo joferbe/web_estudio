@@ -10,61 +10,6 @@
    2400
   ]
  },
- "antiguo-local-a-vivienda-terraza": {
-  "w": 2752,
-  "h": 1536,
-  "anchos": [
-   480,
-   800,
-   1200,
-   1600,
-   2400
-  ]
- },
- "antiguo-local-a-vivienda-salon": {
-  "w": 2752,
-  "h": 1536,
-  "anchos": [
-   480,
-   800,
-   1200,
-   1600,
-   2400
-  ]
- },
- "antiguo-local-a-vivienda-cocina": {
-  "w": 2752,
-  "h": 1536,
-  "anchos": [
-   480,
-   800,
-   1200,
-   1600,
-   2400
-  ]
- },
- "antiguo-local-a-vivienda-bano": {
-  "w": 2730,
-  "h": 1536,
-  "anchos": [
-   480,
-   800,
-   1200,
-   1600,
-   2400
-  ]
- },
- "antiguo-local-a-vivienda-dormitorio": {
-  "w": 2730,
-  "h": 1536,
-  "anchos": [
-   480,
-   800,
-   1200,
-   1600,
-   2400
-  ]
- },
  "reforma-con-terraza-castillo": {
   "w": 1516,
   "h": 1075,
@@ -267,6 +212,127 @@
  "forjado-de-rollizos": {
   "w": 4032,
   "h": 3024,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "local-vivienda-estar": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "local-vivienda-cocina": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "local-vivienda-comedor": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "local-vivienda-dormitorio": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "local-vivienda-bano": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "local-vivienda-terraza": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-piso-estar": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-piso-cocina": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-piso-comedor": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-piso-dormitorio": {
+  "w": 2560,
+  "h": 1440,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "reforma-piso-bano": {
+  "w": 2560,
+  "h": 1440,
   "anchos": [
    480,
    800,

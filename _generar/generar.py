@@ -60,8 +60,13 @@ TEXTO_MEDIR = ("Esta web no usa cookies y no guarda lo que escribes en el formul
                "Esta web no usa cookies, no mide las visitas y no guarda lo que escribes en el formulario.")
 
 
-def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-antiguo-local-a-vivienda-salon.jpg",
-           clase="", migas=None, datos=None, indexar=True, cabeza=""):
+def whatsapp(texto=""):
+    from urllib.parse import quote
+    return f'https://wa.me/{E["tel_int"][1:]}' + (f"?text={quote(texto)}" if texto else "")
+
+
+def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-local-vivienda-comedor.jpg",
+           clase="", migas=None, datos=None, indexar=True, cabeza="", contacto=None):
     p = "../" * ruta.count("/")
     if ruta == "404.html":
         p = "/"
@@ -75,6 +80,10 @@ def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-antiguo-local-a-
         bloques.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{DOMINIO}/{r}"} for i, (n, r) in enumerate(migas)]})
     ld = "".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>\n' for b in bloques)
+    # Barra fija de contacto: solo se ve en el móvil. contacto = (enlace de WhatsApp, enlace al formulario)
+    barra = (f'<div class="barra"><a href="{contacto[0]}">WhatsApp</a><a href="{p}{contacto[1]}">Escribir</a></div>\n' if contacto else "")
+    if contacto:
+        clase = f"{clase} con-barra".strip()
     area = f'<li><a href="{e(AREA_CLIENTE_URL)}">Área de cliente</a></li>' if AREA_CLIENTE_URL else ""
     doc = f'''<!doctype html>
 <html lang="es">
@@ -118,7 +127,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, activa="", og="og-antiguo-local-a-
 </div>
 <ul class="pie-legal"><li><a href="{p}aviso-legal.html">Aviso legal</a></li><li><a href="{p}privacidad.html">Privacidad</a></li>{area}</ul>
 </footer>
-</body>
+{barra}</body>
 </html>
 '''
     destino = RAIZ / ruta
@@ -132,7 +141,7 @@ NEGOCIO = {
     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": f"{DOMINIO}/#estudio",
     "name": E["nombre"],
     "description": "Estudio de arquitectura en Banyeres de Mariola (Alicante): proyectos de vivienda, reformas, cubiertas y trámites técnicos.",
-    "url": f"{DOMINIO}/", "logo": f"{DOMINIO}/apple-touch-icon.png", "image": f"{DOMINIO}/img/og-antiguo-local-a-vivienda-salon.jpg",
+    "url": f"{DOMINIO}/", "logo": f"{DOMINIO}/apple-touch-icon.png", "image": f"{DOMINIO}/img/og-local-vivienda-comedor.jpg",
     "telephone": E["tel_int"], "email": E["correo"], "foundingDate": "2021",
     "founder": {"@type": "Person", "name": E["titular"], "jobTitle": "Arquitecto"},
     "address": {"@type": "PostalAddress", "streetAddress": E["calle"], "postalCode": E["cp"],
@@ -161,7 +170,7 @@ def lista_tramites():
 # ---------- Inicio ----------
 por = {p["slug"]: p for p in PROYECTOS}
 portada = por["antiguo-local-a-vivienda"]
-img, alt, *_ = portada["galeria"][1]
+img, alt, *_ = next(x for x in portada["galeria"] if x[0] == "local-vivienda-terraza")
 inicio = f'''
 <section class="portada">
 {foto(img, alt, "(max-width: 800px) and (orientation: portrait) 240vw, (max-aspect-ratio: 16/9) 178vh, 100vw", True)}
@@ -175,7 +184,7 @@ inicio = f'''
 <section class="obras" aria-labelledby="t-obras">
 <h2 id="t-obras">Proyectos</h2>
 <div class="reja">
-{tarjeta(por["vivienda-nueva-con-patio"], "grande-izq", "(max-width: 800px) 100vw, 66vw", 1)}
+{tarjeta(por["reforma-de-un-piso"], "grande-izq", "(max-width: 800px) 100vw, 66vw")}
 {tarjeta(por["cubierta-pista-escolar"], "chica-der", "(max-width: 800px) 100vw, 30vw", 3)}
 {tarjeta(por["cubierta-casas-de-campo"], "entera", "100vw")}
 </div>
@@ -194,11 +203,11 @@ inicio = f'''
 '''
 pagina("index.html", "Joel Ferre Estudio | Arquitecto en Banyeres de Mariola (Alicante)",
        "Estudio de arquitectura en Banyeres de Mariola. Vivienda, reformas y cubiertas. Certificados energéticos, segunda ocupación, informes de edificios, legalizaciones y licencias.",
-       inicio, clase="inicio", datos=[NEGOCIO])
+       inicio, clase="inicio", datos=[NEGOCIO], contacto=(whatsapp(), "contacto.html"))
 
 # ---------- Proyectos ----------
-ritmo = ["entera", "izq", "der", "der2", "izq2", "entera"]
-orden = ["antiguo-local-a-vivienda", "cubierta-casas-de-campo", "vivienda-nueva-con-patio", "cubierta-pista-escolar",
+ritmo = ["entera", "entera", "izq", "der", "der2", "izq2", "entera"]
+orden = ["antiguo-local-a-vivienda", "reforma-de-un-piso", "cubierta-casas-de-campo", "vivienda-nueva-con-patio", "cubierta-pista-escolar",
          "reforma-con-terraza", "cubierta-metalica"]
 tam = {"entera": "100vw", "izq": "(max-width: 800px) 100vw, 58vw", "der": "(max-width: 800px) 100vw, 38vw",
        "der2": "(max-width: 800px) 100vw, 38vw", "izq2": "(max-width: 800px) 100vw, 58vw"}
@@ -243,10 +252,14 @@ for i, s in enumerate(orden):
 </article>
 <nav class="siguiente" aria-label="Otros proyectos"><a href="{{p}}proyectos/{sig["slug"]}.html"><span>Siguiente proyecto</span><strong>{e(sig["nombre"])}</strong></a>
 <a class="enlace" href="{{p}}proyectos.html">Todos los proyectos</a></nav>'''
+    nombres = {t["slug"]: t["nombre"] for t in TRAMITES}
+    enlaces = "".join(f'<li><a href="{{p}}tramites/{x}.html">{e(nombres[x])}</a></li>' for x in p["tramites"])
+    cuerpo += f'''
+<nav class="otros" aria-labelledby="rel-t"><h2 id="rel-t">Trámites para una obra como esta</h2><ul>{enlaces}</ul></nav>'''
     og = f"og-{img}.jpg"
     assert (RAIZ / "img" / og).exists(), og
     pagina(f"proyectos/{s}.html", f'{p["nombre"]}, {p["lugar"]} | Joel Ferre Estudio',
-           f'{p["tipo"]} en {p["lugar"]}. {p["resumen"]}', cuerpo, "proyectos", og=og,
+           f'{p["tipo"]} en {p["lugar"]}. {p["resumen"]}', cuerpo, "proyectos", og=og, contacto=(whatsapp(), "contacto.html"),
            migas=[("Inicio", ""), ("Proyectos", "proyectos.html"), (p["nombre"], f"proyectos/{s}.html")])
 
 # ---------- Trámites ----------
@@ -268,14 +281,21 @@ for i, t in enumerate(TRAMITES):
     if t.get("imagen"):
         n, a, pie = t["imagen"]
         imagen = f'<figure class="tramite-foto">{foto(n, a, "(max-width: 800px) 100vw, 62vw")}<figcaption>{e(pie)}</figcaption></figure>'
-    wa = f'https://wa.me/{E["tel_int"][1:]}?text=' + __import__("urllib.parse").parse.quote(f'Hola. Quería preguntar por: {t["nombre"].lower()}. ')
+    wa = whatsapp(f'Hola. Quería preguntar por: {t["nombre"].lower()}. ')
+    formulario = f'contacto.html?tramite={t["slug"]}'
+    preguntas = ""
+    if t.get("preguntas"):
+        dudas = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in t["preguntas"])
+        preguntas = f'<section><h2>Preguntas frecuentes</h2><div class="prosa">{dudas}</div></section>'
     cuerpo = f'''
 <article class="hoja">
-<header><p class="situacion">{e(t["situacion"])}</p><h1>{e(t["nombre"])}</h1><p class="grande">{e(t["entrada"])}</p></header>
+<header><p class="situacion">{e(t["situacion"])}</p><h1>{e(t["nombre"])}</h1><p class="grande">{e(t["entrada"])}</p>
+<p class="acciones"><a class="boton" href="{{p}}{formulario}">Pedir presupuesto</a> <a class="enlace" href="{wa}">WhatsApp</a></p></header>
 <section><h2>Cuándo hace falta</h2>{lista(t["cuando"])}</section>
 <section><h2>Qué incluye</h2>{lista(t["incluye"])}</section>
 {imagen}
 <section><h2>Qué necesitamos de ti</h2>{lista(t["necesitamos"])}</section>
+{preguntas}
 <section><h2>Cómo se pide</h2><div><p>{e(t["pide"])}</p>
 <p class="acciones"><a class="boton" href="{{p}}contacto.html?tramite={t["slug"]}">Pedirlo por correo</a> <a class="enlace" href="{wa}">WhatsApp</a> <a class="enlace" href="tel:{E["tel_int"]}">{E["telefono"]}</a></p></div></section>
 </article>
@@ -284,8 +304,8 @@ for i, t in enumerate(TRAMITES):
                 "description": t["descripcion"], "url": f'{DOMINIO}/tramites/{t["slug"]}.html',
                 "provider": {"@id": f"{DOMINIO}/#estudio", "@type": "ProfessionalService", "name": E["nombre"],
                              "telephone": E["tel_int"], "address": NEGOCIO["address"]}}
-    pagina(f'tramites/{t["slug"]}.html', f'{t["nombre"]} en Banyeres de Mariola | Joel Ferre Estudio', t["descripcion"], cuerpo,
-           "tramites", datos=[servicio], og="og-forjado-de-rollizos.jpg" if t.get("imagen") else "og-antiguo-local-a-vivienda-salon.jpg",
+    pagina(f'tramites/{t["slug"]}.html', f'{t["titulo"]} | Joel Ferre Estudio', t["descripcion"], cuerpo,
+           "tramites", contacto=(wa, formulario), datos=[servicio], og="og-forjado-de-rollizos.jpg" if t.get("imagen") else "og-local-vivienda-comedor.jpg",
            migas=[("Inicio", ""), ("Trámites", "tramites.html"), (t["nombre"], f'tramites/{t["slug"]}.html')])
 
 # ---------- Estudio ----------

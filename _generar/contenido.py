@@ -4,7 +4,7 @@ DOMINIO = "https://joelferreestudio.com"   # sin barra final
 AREA_CLIENTE_URL = ""                       # cuando exista la visita 3D, pon aquí su dirección: aparecerá al pie
 GOATCOUNTER = "joelferreestudio"                            # código de la cuenta de goatcounter.com (cuenta visitas sin cookies); vacío = sin medir
 FORMULARIO = "1aff5ab4-5c56-4065-8315-90824192988e"                             # clave de acceso de web3forms.com: el formulario envía la consulta al correo del estudio; vacío = abre el correo o WhatsApp de quien escribe
-ACTUALIZADO = "2026-12-15"
+ACTUALIZADO = "2026-12-24"
 
 ESTUDIO = dict(
     nombre="Joel Ferre Estudio",
@@ -25,6 +25,7 @@ ESTUDIO = dict(
 PROYECTOS = [
     dict(
         slug="reforma-con-terraza",
+        tramites=['licencias', 'subvenciones'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda entre medianeras con terraza",
         lugar="Banyeres de Mariola",
         tipo="Reforma integral y cambio de cubierta",
@@ -47,6 +48,7 @@ PROYECTOS = [
     ),
     dict(
         slug="antiguo-local-a-vivienda",
+        tramites=['licencias', 'catastro'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda en un antiguo local",
         lugar="Banyeres de Mariola",
         tipo="Cambio de uso de local a vivienda",
@@ -58,19 +60,44 @@ PROYECTOS = [
         texto=[
             "Un local ancho y con fachada a dos lados tiene un problema conocido: el centro queda lejos de las ventanas. Aquí la esquina se recorta y se convierte en una terraza cubierta a medias.",
             "Al salón y a la cocina les entra la luz por esa terraza. En la fachada lateral los huecos son más pequeños.",
-            "Dentro hay pocos materiales: revoco claro, suelo de madera en espiga y muebles de madera oscura en la cocina.",
+            "Dentro hay pocos materiales: paredes claras, suelo de gres rojizo en piezas grandes y una cocina de roble con encimera de piedra clara.",
         ],
         galeria=[
             ("antiguo-local-a-vivienda-exterior", "Render de un volumen blanco con la esquina vaciada para formar una terraza", "", "ancha"),
-            ("antiguo-local-a-vivienda-salon", "Render del salón comedor con mesa redonda, techo inclinado y salida a la terraza", "Salón y comedor", "ancha"),
-            ("antiguo-local-a-vivienda-cocina", "Render de la cocina con isla de madera y encimera clara junto a la puerta de la terraza", "Cocina", "media"),
-            ("antiguo-local-a-vivienda-terraza", "Render de la terraza, con dos puertas correderas que dan al salón y a la cocina", "Terraza en la esquina", "media"),
-            ("antiguo-local-a-vivienda-dormitorio", "Render de un dormitorio con paredes claras y suelo de madera en espiga", "Dormitorio", "media"),
-            ("antiguo-local-a-vivienda-bano", "Render de un baño revestido de piedra clara con lavabo suspendido", "Baño", "media"),
+            ("local-vivienda-comedor", "Render del comedor con mesa redonda, la cocina de roble al fondo y el estar junto a las ventanas", "Comedor, cocina y estar", "ancha"),
+            ("local-vivienda-cocina", "Render de la cocina de roble con isla de encimera clara junto a la puerta de la terraza", "Cocina", "media"),
+            ("local-vivienda-estar", "Render del estar con sofá claro, suelo rojizo y salida a la terraza", "Estar", "media"),
+            ("local-vivienda-terraza", "Render de la terraza con dos tumbonas de madera y la sierra al fondo", "Terraza en la esquina", "ancha"),
+            ("local-vivienda-dormitorio", "Render de un dormitorio de paredes claras con mesillas de madera", "Dormitorio", "media"),
+            ("local-vivienda-bano", "Render de un baño revestido de piedra clara con ducha de perfil negro y lavabo suspendido", "Baño", "media"),
+        ],
+    ),
+    dict(
+        slug="reforma-de-un-piso",
+        tramites=['licencias', 'subvenciones'],   # trámites que se enlazan al final de la ficha
+        nombre="Reforma de un piso",
+        lugar="Banyeres de Mariola",
+        tipo="Reforma de vivienda en bloque",
+        trabajo="Proyecto",
+        imagenes_son="Renders",
+        estado="En proyecto",
+        foco="50% 50%",
+        resumen="El salón, el comedor y la cocina pasan a ser una sola pieza, y el dormitorio principal gana baño y vestidor.",
+        texto=[
+            "Se cambia la distribución. La cocina se abre al salón con una península, y desde la mesa se sale al balcón.",
+            "El suelo nuevo se coloca encima del que hay. Los muros de fachada se aíslan por dentro, y se renuevan la electricidad, el agua caliente y el aire acondicionado.",
+        ],
+        galeria=[
+            ("reforma-piso-estar", "Render del salón con sofá claro, butaca junto a la ventana y el comedor al fondo", "", "ancha"),
+            ("reforma-piso-cocina", "Render de la cocina blanca con península y tres taburetes de madera", "Cocina con península", "media"),
+            ("reforma-piso-comedor", "Render del comedor con mesa de madera para seis y salida al balcón", "Comedor", "media"),
+            ("reforma-piso-dormitorio", "Render del dormitorio principal con armario de madera clara", "Dormitorio principal", "media"),
+            ("reforma-piso-bano", "Render del baño con dos lavabos sobre un mueble de madera", "Baño del dormitorio", "media"),
         ],
     ),
     dict(
         slug="cubierta-casas-de-campo",
+        tramites=['licencias', 'legalizaciones'],   # trámites que se enlazan al final de la ficha
         nombre="Cubierta de tres casas de campo",
         lugar="Banyeres de Mariola",
         tipo="Sustitución de cubierta",
@@ -93,6 +120,7 @@ PROYECTOS = [
     ),
     dict(
         slug="vivienda-nueva-con-patio",
+        tramites=['licencias', 'catastro'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda nueva con patio",
         lugar="Banyeres de Mariola",
         tipo="Obra nueva entre medianeras",
@@ -113,6 +141,7 @@ PROYECTOS = [
     ),
     dict(
         slug="cubierta-pista-escolar",
+        tramites=['licencias'],   # trámites que se enlazan al final de la ficha
         nombre="Cubierta de una pista escolar",
         lugar="Banyeres de Mariola",
         tipo="Obra pública, 260 m²",
@@ -133,6 +162,7 @@ PROYECTOS = [
     ),
     dict(
         slug="cubierta-metalica",
+        tramites=['licencias', 'informe-evaluacion-edificio'],   # trámites que se enlazan al final de la ficha
         nombre="Cubierta nueva en una casa de pueblo",
         lugar="Beneixama",
         tipo="Intervención en cubierta",
@@ -155,7 +185,8 @@ PROYECTOS = [
 
 TRAMITES = [
     dict(
-        slug="certificado-energetico", nombre="Certificado energético", corto="Certificado energético",
+        slug="certificado-energetico", titulo="Certificado energético en Banyeres de Mariola",
+        nombre="Certificado energético", corto="Certificado energético",
         situacion="Vendo o alquilo una vivienda o un local",
         descripcion="Certificado de eficiencia energética para vender o alquilar en Banyeres de Mariola y alrededores: cuándo hace falta, qué incluye y qué datos necesitamos.",
         entrada="Es el documento que pone letra, de la A a la G, al consumo de un inmueble. Se adjunta al contrato y su etiqueta tiene que salir en el anuncio.",
@@ -176,12 +207,20 @@ TRAMITES = [
             "Poder entrar en todas las habitaciones y ver la caldera, el termo y los aparatos de aire.",
             "Planos y facturas de reformas, si los tienes. Si no, medimos.",
         ],
+        preguntas=[
+            ("¿Se puede hacer sin visitar la casa?", "No. La norma exige al menos una visita del técnico, como mucho tres meses antes de emitir el certificado."),
+            ("¿Quién lo encarga?", "La propiedad. También le toca renovarlo cuando caduca."),
+            ("Si sale mala letra, ¿tengo que hacer obra?", "El certificado incluye recomendaciones de mejora, pero la norma que lo regula no obliga a ejecutarlas. Te sirven para saber por dónde empezar."),
+            ("Mi casa tiene menos de 50 m². ¿Me libro?", "Solo si es un edificio independiente, sin tocar con otros. Un piso pequeño sí lo necesita."),
+            ("¿Y si la casa se vende para derribarla?", "Puede quedar exenta, pero hay que presentar una declaración responsable ante la Generalitat."),
+        ],
         pide="Escríbenos con el municipio, los metros aproximados y para cuándo lo necesitas. Te respondemos con presupuesto y fecha de visita.",
     ),
     dict(
-        slug="segunda-ocupacion", nombre="Segunda ocupación", corto="Segunda ocupación",
+        slug="segunda-ocupacion", titulo="Segunda ocupación (cédula de habitabilidad) en Banyeres",
+        nombre="Segunda ocupación", corto="Segunda ocupación",
         situacion="Tengo que dar de alta la luz o el agua de una vivienda",
-        descripcion="Declaración responsable de segunda ocupación en la Comunitat Valenciana: cuándo se pide, qué comprobamos en la visita y qué documentos hacen falta.",
+        descripcion="Segunda ocupación, la antigua cédula de habitabilidad, en Banyeres de Mariola y alrededores: cuándo se pide, qué comprobamos y qué papeles necesitas.",
         entrada="Es la declaración de que una vivienda sigue reuniendo condiciones para vivir en ella. La gente la sigue llamando cédula de habitabilidad.",
         cuando=[
             "Si han pasado diez años desde la primera ocupación y hay que firmar un contrato nuevo de luz, agua o gas. Cambiar solo de compañía no cuenta.",
@@ -200,10 +239,17 @@ TRAMITES = [
             "La licencia de ocupación anterior, si la conservas.",
             "DNI de la persona propietaria, para la declaración.",
         ],
+        preguntas=[
+            ("¿Es lo mismo que la cédula de habitabilidad?", "Es el trámite que hoy cumple esa función. La cédula era el nombre antiguo, y muchas compañías y gestorías lo siguen usando."),
+            ("Mi casa es antigua. ¿Tiene que cumplir la norma de ahora?", "En general, no. Se mira la norma que corresponde a su fecha: una para las casas anteriores al 23 de septiembre de 1989, otra hasta el 6 de abril de 2010 y la actual para las posteriores. Una reforma integral puede cambiarlo."),
+            ("¿Hay que pedir permiso y esperar?", "Es una declaración responsable: la firma la propiedad y se presenta en el ayuntamiento con el certificado del arquitecto."),
+            ("¿Y si la casa tiene una parte sin licencia?", "Dínoslo antes de la visita. Puede que haya que resolver primero esa parte."),
+        ],
         pide="Mándanos el municipio, el año aproximado de la casa y qué te han pedido exactamente. Si ya sabes que algo no está bien, dilo: ahorra una visita.",
     ),
     dict(
-        slug="informe-evaluacion-edificio", nombre="Informe de evaluación del edificio", corto="Informe de evaluación (IEEV.CV)",
+        slug="informe-evaluacion-edificio", titulo="Informe de evaluación del edificio (IEEV.CV) en Banyeres",
+        nombre="Informe de evaluación del edificio", corto="Informe de evaluación (IEEV.CV)",
         situacion="Mi edificio ha cumplido 50 años",
         descripcion="Informe de evaluación del edificio IEEV.CV: qué edificios lo necesitan, en qué plazo, qué se revisa y cómo se registra en la Generalitat.",
         entrada="El IEEV.CV revisa tres cosas: cómo está el edificio, si es accesible y cuánta energía gasta. Se registra en la Generalitat.",
@@ -229,7 +275,8 @@ TRAMITES = [
         imagen=("forjado-de-rollizos", "Techo antiguo de rollizos de madera con manchas de humedad", "Un forjado antiguo, visto en la inspección"),
     ),
     dict(
-        slug="legalizaciones", nombre="Legalizaciones y minimización de impactos", corto="Legalización y minimización",
+        slug="legalizaciones", titulo="Legalizar obras y casas de campo en Banyeres de Mariola",
+        nombre="Legalizaciones y minimización de impactos", corto="Legalización y minimización",
         situacion="Tengo algo construido sin licencia",
         descripcion="Legalización de obras sin licencia y minimización de impacto territorial de viviendas en suelo no urbanizable en la Comunitat Valenciana.",
         entrada="Hay dos situaciones muy distintas: una obra que se hizo sin papeles pero cumple las normas, y una casa en el campo que no podía construirse allí.",
@@ -251,10 +298,19 @@ TRAMITES = [
             "La notificación del ayuntamiento, si la hay.",
             "Acceso a toda la finca.",
         ],
+        preguntas=[
+            ("Mi casa de campo se acabó después del 20 de agosto de 2014. ¿Se puede regularizar así?", "No por la vía de la minimización: la ley la reserva a las viviendas completamente acabadas antes de esa fecha."),
+            ("¿Qué pasos tiene en una casa aislada?", "Dos. Primero, el pleno del ayuntamiento declara la situación individualizada. Después se pide la licencia de minimización, con un proyecto básico, un estudio de integración paisajística y un análisis de afecciones y riesgos."),
+            ("¿Cuánto tiempo hay para hacer las obras?", "Desde que se obtiene la licencia hay un máximo de cuatro años para acabarlas y pedir la de ocupación."),
+            ("Tengo un expediente abierto. ¿Se para?", "La declaración de situación individualizada suspende los expedientes sobre las obras que se puedan regularizar. Hasta que llega, el expediente sigue, así que conviene moverse pronto."),
+            ("¿Y si hay más casas alrededor?", "A partir de tres viviendas por hectárea la ley las trata como un núcleo, y a veces también con menos. Entonces la solución es un plan especial para todas."),
+            ("¿Y si el suelo está protegido o es inundable?", "Hace falta un informe previo de la administración que lleve esa protección, y lo que diga es vinculante."),
+        ],
         pide="Empezamos por el estudio previo. Si vemos que no se puede legalizar, te lo decimos en ese momento. La decisión final es siempre del ayuntamiento o de la Generalitat.",
     ),
     dict(
-        slug="licencias", nombre="Licencias y declaraciones responsables", corto="Licencia o declaración responsable",
+        slug="licencias", titulo="Licencia de obra y declaración responsable en Banyeres",
+        nombre="Licencias y declaraciones responsables", corto="Licencia o declaración responsable",
         situacion="Quiero hacer una obra",
         descripcion="Licencias de obra y declaraciones responsables: diferencias, documentación y tramitación en Banyeres de Mariola y municipios cercanos.",
         entrada="Unas obras necesitan licencia y otras se comunican con una declaración responsable. La diferencia importa: con la primera hay que esperar; con la segunda se puede empezar al presentarla, si está completa.",
@@ -278,7 +334,8 @@ TRAMITES = [
         pide="Cuéntanos la obra y en qué municipio es. Lo primero que hacemos es decirte qué permiso toca y qué documentos lleva.",
     ),
     dict(
-        slug="division-horizontal", nombre="División horizontal", corto="División horizontal o segregación",
+        slug="division-horizontal", titulo="División horizontal y segregación en Banyeres de Mariola",
+        nombre="División horizontal", corto="División horizontal o segregación",
         situacion="Quiero dividir una casa, un local o una parcela",
         descripcion="División horizontal, segregación y agrupación de fincas: memoria técnica, licencia y coordinación con notaría, Registro y Catastro.",
         entrada="Sirve para que las partes de un edificio se puedan vender, heredar o hipotecar por separado. Termina en la notaría, pero empieza con unos planos.",
@@ -303,7 +360,8 @@ TRAMITES = [
         pide="Envíanos la nota simple y un croquis a mano del reparto que tienes en la cabeza. Con eso ya se puede ver si es posible.",
     ),
     dict(
-        slug="catastro", nombre="Catastro", corto="Declaración en Catastro",
+        slug="catastro", titulo="Declaraciones y correcciones de Catastro en Banyeres",
+        nombre="Catastro", corto="Declaración en Catastro",
         situacion="Catastro no coincide con lo que tengo",
         descripcion="Declaraciones y correcciones en Catastro: obra nueva, reforma, división, errores de superficie o de linderos. Planos en el formato que pide.",
         entrada="Catastro tiene que reflejar lo que hay. Si no coincide, el problema aparece al vender, al heredar o al pedir una licencia.",
@@ -328,7 +386,8 @@ TRAMITES = [
         pide="Mándanos la referencia catastral y dinos qué está mal. La ficha es pública en parte, así que solemos poder contestar sin visita.",
     ),
     dict(
-        slug="actividades", nombre="Actividades", corto="Apertura de actividad",
+        slug="actividades", titulo="Licencia de actividad y apertura de locales en Banyeres",
+        nombre="Actividades", corto="Apertura de actividad",
         situacion="Voy a abrir un negocio",
         descripcion="Apertura de locales y licencias de actividad en la Comunitat Valenciana: comunicación, declaración responsable o licencia ambiental.",
         entrada="Antes de firmar un alquiler conviene saber si en ese local se puede hacer lo que quieres hacer. Esa es la primera pregunta.",
@@ -353,7 +412,8 @@ TRAMITES = [
         pide="Si puedes, escríbenos antes de alquilar. Con la dirección y la actividad te decimos qué permiso toca y qué habría que adaptar.",
     ),
     dict(
-        slug="subvenciones", nombre="Subvenciones", corto="Subvención para rehabilitar",
+        slug="subvenciones", titulo="Ayudas para rehabilitar viviendas y edificios en Banyeres",
+        nombre="Subvenciones", corto="Subvención para rehabilitar",
         situacion="Quiero pedir una ayuda para la obra",
         descripcion="Ayudas a la rehabilitación, la accesibilidad y el ahorro de energía: comprobamos si encajas, preparamos la parte técnica y tramitamos la solicitud.",
         entrada="Las ayudas tienen plazo, presupuesto limitado y letra pequeña. Lo habitual es perderlas por empezar la obra antes de tiempo o por un papel que falta.",
