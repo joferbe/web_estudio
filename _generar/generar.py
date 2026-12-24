@@ -245,7 +245,7 @@ pagina("index.html", "Joel Ferre Estudio | Arquitecto en Banyeres de Mariola (Al
 # ---------- Proyectos ----------
 ritmo = ["entera", "entera", "izq", "der", "entera"]   # una por cada proyecto con portada
 orden = ["antiguo-local-a-vivienda", "reforma-de-un-piso", "cubierta-casas-de-campo", "vivienda-nueva-con-patio", "cubierta-pista-escolar",
-         "reforma-con-terraza", "cubierta-metalica"]
+         "reforma-con-terraza"]
 con_foto = [s for s in orden if por[s].get("portada", True)]
 tam = {"entera": "100vw", "izq": "(max-width: 800px) 100vw, 58vw", "der": "(max-width: 800px) 100vw, 38vw",
        "der2": "(max-width: 800px) 100vw, 38vw", "izq2": "(max-width: 800px) 100vw, 58vw"}
@@ -257,7 +257,7 @@ cuerpo = f'''
 </div></div>
 <div class="hoja">{en_obra([por[s] for s in orden if s not in con_foto])}</div>'''
 pagina("proyectos.html", "Proyectos de arquitectura | Joel Ferre Estudio",
-       "Viviendas, reformas, cambios de uso y cubiertas proyectadas por Joel Ferre Estudio en Banyeres de Mariola y Beneixama.",
+       "Viviendas, reformas, cambios de uso y cubiertas proyectadas por Joel Ferre Estudio en Banyeres de Mariola.",
        cuerpo, "proyectos", og="og-local-vivienda-comedor.jpg",
        migas=[("Inicio", ""), ("Proyectos", "proyectos.html")])
 
@@ -392,7 +392,7 @@ cuerpo = f'''
 <h3>El proyecto, en tres dimensiones</h3><p>Dibujamos la casa completa en un modelo del que salen los planos, las mediciones y las imágenes. Así se puede recorrer antes de empezar y los números cuadran con los planos.</p>
 <h3>Y la obra, en la obra</h3><p>Vamos a verla, hablamos con los oficios y resolvemos allí lo que aparece al picar.</p></div>
 </section>
-<figure class="franja alta">{foto("cubierta-casas-de-campo-luz", "Sombra de los rollizos de una cubierta a medio desmontar sobre muros encalados", "100vw", foco="50% 25%")}<figcaption>Cubierta de tres casas de campo, durante la obra</figcaption></figure>
+<figure class="franja alta">{foto("cubierta-casas-de-campo-luz", "Sombra de los rollizos de una cubierta a medio desmontar sobre muros encalados", "100vw", foco="50% 25%")}<figcaption>Una cubierta de rollizos, a medio desmontar</figcaption></figure>
 <section class="dos">
 <h2>Qué hacemos</h2>
 <div class="prosa"><p><a href="{{p}}obras/obra-nueva.html">Obra nueva</a> y <a href="{{p}}obras/reforma.html">reforma de viviendas</a>. <a href="{{p}}obras/cambio-de-uso.html">Cambios de uso de local a vivienda</a>. Cubiertas y refuerzos de estructura. Edificios y espacios públicos pequeños. Cálculo de estructura e instalaciones. Presupuestos y dirección de obra.</p>
