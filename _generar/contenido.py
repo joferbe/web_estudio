@@ -40,9 +40,8 @@ PROYECTOS = [
             "Los forjados nuevos apoyan en perfiles de acero. La calefacción es de suelo radiante.",
         ],
         galeria=[
-            ("reforma-con-terraza-castillo", "El castillo de Banyeres de Mariola y los tejados del pueblo vistos desde la barandilla de la terraza", "", "ancha"),
+            ("reforma-con-terraza-estructura", "Vigas y pilares de acero entre muros de ladrillo, con andamios, durante la obra", "", "ancha"),
             ("reforma-con-terraza-pueblo", "Vista del casco antiguo de Banyeres de Mariola desde la terraza", "Vista hacia el casco antiguo", "ancha"),
-            ("reforma-con-terraza-estructura", "Vigas y pilares de acero entre muros de ladrillo, con andamios, durante la obra", "Estructura de acero, durante la obra", "media"),
             ("reforma-con-terraza-suelo", "Circuito de tubo de suelo radiante en espiral antes de echar el mortero", "Suelo radiante antes de cubrirlo", "media"),
         ],
     ),
