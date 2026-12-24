@@ -152,13 +152,22 @@ NEGOCIO = {
 
 def pie_foto(p, enlace=True):
     return (f'<figcaption><span class="nombre">{e(p["nombre"])}</span>'
-            f'<span class="lugar">{e(p["lugar"])}. {e(p["imagenes_son"])}</span></figcaption>')
+            f'<span class="lugar">{e(p["lugar"])}. {e(p["imagenes_son"])}</span><span class="ver">Ver el proyecto</span></figcaption>')
 
 
 def tarjeta(p, clase, sizes, n=0):
     img, alt, *_ = p["galeria"][n]
     return (f'<a class="obra {clase}" href="{{p}}proyectos/{p["slug"]}.html"><figure>'
             f'{foto(img, alt, sizes, foco=p["foco"])}{pie_foto(p)}</figure></a>')
+
+
+def en_obra(ps):
+    """Obras sin foto de portada: van en una lista, y sus imágenes se ven dentro de la ficha."""
+    if not ps:
+        return ""
+    filas = "".join(f'<li><a href="{{p}}proyectos/{p["slug"]}.html"><span class="caso">{e(p["nombre"])}</span>'
+                    f'<span class="tramite">{e(p["tipo"])}. Ver las fotos de la obra</span></a></li>' for p in ps)
+    return f'<section><h2>En obra</h2><ul class="casos">{filas}</ul></section>'
 
 
 def lista_tramites():
@@ -234,17 +243,19 @@ pagina("index.html", "Joel Ferre Estudio | Arquitecto en Banyeres de Mariola (Al
        inicio, clase="inicio", datos=[NEGOCIO], contacto=(whatsapp(), "contacto.html"))
 
 # ---------- Proyectos ----------
-ritmo = ["entera", "entera", "izq", "der", "der2", "izq2", "entera"]
+ritmo = ["entera", "entera", "izq", "der", "der2", "izq2"]   # una por cada proyecto con portada
 orden = ["antiguo-local-a-vivienda", "reforma-de-un-piso", "cubierta-casas-de-campo", "vivienda-nueva-con-patio", "cubierta-pista-escolar",
          "reforma-con-terraza", "cubierta-metalica"]
+con_foto = [s for s in orden if por[s].get("portada", True)]
 tam = {"entera": "100vw", "izq": "(max-width: 800px) 100vw, 58vw", "der": "(max-width: 800px) 100vw, 38vw",
        "der2": "(max-width: 800px) 100vw, 38vw", "izq2": "(max-width: 800px) 100vw, 58vw"}
 cuerpo = f'''
 <div class="titular"><h1>Proyectos</h1>
 <p>Vivienda, reforma, cubiertas y algún encargo público. En cada imagen decimos si es un render o una foto.</p></div>
 <div class="obras"><div class="reja">
-{"".join(tarjeta(por[s], c, tam[c]) for s, c in zip(orden, ritmo))}
-</div></div>'''
+{"".join(tarjeta(por[s], c, tam[c]) for s, c in zip(con_foto, ritmo, strict=True))}
+</div></div>
+<div class="hoja">{en_obra([por[s] for s in orden if s not in con_foto])}</div>'''
 pagina("proyectos.html", "Proyectos de arquitectura | Joel Ferre Estudio",
        "Viviendas, reformas, cambios de uso y cubiertas proyectadas por Joel Ferre Estudio en Banyeres de Mariola y Beneixama.",
        cuerpo, "proyectos", og="og-local-vivienda-comedor.jpg",
@@ -256,7 +267,8 @@ for i, s in enumerate(orden):
     img, alt, *_ = p["galeria"][0]
     chica = IMG[img]["w"] < 1400
     figs = ""
-    resto = [list(x) for x in p["galeria"][1:]]
+    abre = p.get("portada", True)          # sin portada, la ficha empieza por el título y la galería lleva todas las fotos
+    resto = [list(x) for x in p["galeria"][1 if abre else 0:]]
     racha = 0
     for k, x in enumerate(resto):          # una imagen sin pareja va sola y más grande
         racha = racha + 1 if x[3] == "media" else 0
@@ -268,7 +280,7 @@ for i, s in enumerate(orden):
         figs += f'<figure class="{fmt}{vert}">{foto(n, a, sz)}{f"<figcaption>{e(pie)}</figcaption>" if pie else ""}</figure>'
     cuerpo = f'''
 <article class="proyecto">
-<div class="proyecto-foto{" contenida" if chica else ""}">{foto(img, alt, "100vw", True, foco=p["foco"])}</div>
+{f'<div class="proyecto-foto{" contenida" if chica else ""}">{foto(img, alt, "100vw", True, foco=p["foco"])}</div>' if abre else ""}
 <div class="proyecto-texto">
 <div><h1>{e(p["nombre"])}</h1>
 <dl class="ficha"><div><dt>Lugar</dt><dd>{e(p["lugar"])}</dd></div><div><dt>Tipo</dt><dd>{e(p["tipo"])}</dd></div>
@@ -286,7 +298,7 @@ for i, s in enumerate(orden):
     enlaces = "".join(f'<li><a href="{{p}}tramites/{x}.html">{e(nombres[x])}</a></li>' for x in p["tramites"])
     cuerpo += f'''
 <nav class="otros" aria-labelledby="rel-t"><h2 id="rel-t">{"Una obra como esta" if tipo else "Trámites para una obra como esta"}</h2><ul>{suya}{enlaces}</ul></nav>'''
-    og = f"og-{img}.jpg"
+    og = f'og-{p.get("og", img)}.jpg'
     assert (RAIZ / "img" / og).exists(), og
     pagina(f"proyectos/{s}.html", f'{p["nombre"]}, {p["lugar"]} | Joel Ferre Estudio',
            f'{p["tipo"]} en {p["lugar"]}. {p["resumen"]}', cuerpo, "proyectos", og=og, contacto=(whatsapp(), "contacto.html"),
@@ -335,8 +347,9 @@ for o in OBRAS:
     ruta = f'obras/{o["slug"]}.html'
     wa = whatsapp(f'Hola. Quería preguntar por: {o["nombre"].lower()}. ')
     formulario = f'contacto.html?tramite={o["slug"]}'
-    clases = ["izq", "der"] if len(o["ejemplos"]) == 2 else ["entera"]
-    ejemplos = "".join(tarjeta(por[s], k, tam[k]) for s, k in zip(o["ejemplos"], clases, strict=True))
+    fotos = [s for s in o["ejemplos"] if por[s].get("portada", True)]
+    clases = ["izq", "der"] if len(fotos) == 2 else ["entera"]
+    ejemplos = "".join(tarjeta(por[s], k, tam[k]) for s, k in zip(fotos, clases, strict=True))
     nombres = {t["slug"]: t["nombre"] for t in TRAMITES}
     enlaces = "".join(f'<li><a href="{{p}}tramites/{x}.html">{e(nombres[x])}</a></li>' for x in o["tramites"])
     enlaces += "".join(f'<li><a href="{{p}}obras/{x["slug"]}.html">{e(x["nombre"])}</a></li>' for x in OBRAS if x is not o)
@@ -347,16 +360,17 @@ for o in OBRAS:
 <section><h2>Cuándo encaja</h2>{lista(o["casos"])}</section>
 <section><h2>Qué incluye</h2>{lista(o["incluye"])}</section>
 </article>
-<section class="obras" aria-labelledby="t-ejemplos"><h2 id="t-ejemplos">{"Proyectos del estudio" if len(o["ejemplos"]) > 1 else "Un proyecto del estudio"}</h2>
+<section class="obras" aria-labelledby="t-ejemplos"><h2 id="t-ejemplos">{"Proyectos del estudio" if len(fotos) > 1 else "Un proyecto del estudio"}</h2>
 <div class="reja">{ejemplos}</div></section>
 <div class="hoja">
+{en_obra([por[s] for s in o["ejemplos"] if s not in fotos])}
 <section><h2>Qué necesitamos de ti</h2>{lista(o["necesitamos"])}</section>
 {bloque_preguntas(o["preguntas"])}
 <section><h2>Cómo empezar</h2><div><p>{e(o["pide"])}</p>
 <p class="acciones"><a class="boton" href="{{p}}{formulario}">Escribir al estudio</a> <a class="enlace" href="{wa}">WhatsApp</a> <a class="enlace" href="tel:{E["tel_int"]}">{E["telefono"]}</a></p></div></section>
 </div>
 <nav class="otros" aria-labelledby="otros-t"><h2 id="otros-t">También te puede servir</h2><ul>{enlaces}</ul></nav>'''
-    og = f'og-{por[o["ejemplos"][0]]["galeria"][0][0]}.jpg'
+    og = f'og-{por[fotos[0]]["galeria"][0][0]}.jpg'
     assert (RAIZ / "img" / og).exists(), og
     pagina(ruta, f'{o["titulo"]} | Joel Ferre Estudio', o["descripcion"], cuerpo, contacto=(wa, formulario), og=og,
            datos=[servicio(o["nombre"], o["descripcion"], ruta)], migas=[("Inicio", ""), (o["nombre"], ruta)])

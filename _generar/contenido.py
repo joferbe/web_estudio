@@ -25,6 +25,7 @@ ESTUDIO = dict(
 PROYECTOS = [
     dict(
         slug="reforma-con-terraza", obra="reforma",
+        portada=False, og="reforma-con-terraza-pueblo",   # sin foto de portada hasta tener las del final: sale en la lista «En obra»
         tramites=['licencias', 'subvenciones'],   # trámites que se enlazan al final de la ficha
         nombre="Vivienda entre medianeras con terraza",
         lugar="Banyeres de Mariola",
@@ -40,9 +41,9 @@ PROYECTOS = [
             "Los forjados nuevos apoyan en perfiles de acero. La calefacción es de suelo radiante.",
         ],
         galeria=[
-            ("reforma-con-terraza-estructura", "Vigas y pilares de acero entre muros de ladrillo, con andamios, durante la obra", "", "ancha"),
-            ("reforma-con-terraza-pueblo", "Vista del casco antiguo de Banyeres de Mariola desde la terraza", "Vista hacia el casco antiguo", "ancha"),
+            ("reforma-con-terraza-estructura", "Vigas y pilares de acero entre muros de ladrillo, con andamios, durante la obra", "Estructura de acero, durante la obra", "media"),
             ("reforma-con-terraza-suelo", "Circuito de tubo de suelo radiante en espiral antes de echar el mortero", "Suelo radiante antes de cubrirlo", "media"),
+            ("reforma-con-terraza-pueblo", "Vista del casco antiguo de Banyeres de Mariola desde la terraza", "Vista hacia el casco antiguo", "ancha"),
         ],
     ),
     dict(

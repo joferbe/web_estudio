@@ -64,6 +64,7 @@ main{flex:1 0 auto;width:100%}
 .izq2{grid-column:6/-1}.izq2 img{aspect-ratio:4/3}
 .obra figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1.5rem;padding:.9rem var(--lado) 0;line-height:1.45}
 .obra.der figcaption{padding-inline:0}.obra.der2 figcaption,.obra.izq2 figcaption{padding-left:0}
+.obra .ver{flex-basis:100%;color:var(--tinta);text-decoration:underline;text-underline-offset:.3em}
 .nombre{color:var(--tinta);font-size:1.2rem}
 .obra:hover .nombre{text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:3px;text-underline-offset:.35em}
 .mas{padding:clamp(2.5rem,5vw,4rem) var(--lado) 0}
