@@ -243,7 +243,7 @@ pagina("index.html", "Joel Ferre Estudio | Arquitecto en Banyeres de Mariola (Al
        inicio, clase="inicio", datos=[NEGOCIO], contacto=(whatsapp(), "contacto.html"))
 
 # ---------- Proyectos ----------
-ritmo = ["entera", "entera", "izq", "der", "der2", "izq2"]   # una por cada proyecto con portada
+ritmo = ["entera", "entera", "izq", "der", "entera"]   # una por cada proyecto con portada
 orden = ["antiguo-local-a-vivienda", "reforma-de-un-piso", "cubierta-casas-de-campo", "vivienda-nueva-con-patio", "cubierta-pista-escolar",
          "reforma-con-terraza", "cubierta-metalica"]
 con_foto = [s for s in orden if por[s].get("portada", True)]

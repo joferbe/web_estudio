@@ -161,6 +161,7 @@ PROYECTOS = [
     ),
     dict(
         slug="cubierta-metalica", obra="reforma",
+        portada=False,   # sin foto de portada hasta tener las del final: sale en la lista «En obra»
         tramites=['licencias', 'informe-evaluacion-edificio'],   # trámites que se enlazan al final de la ficha
         nombre="Cubierta nueva en una casa de pueblo",
         lugar="Beneixama",
