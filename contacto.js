@@ -31,8 +31,11 @@ f.addEventListener("submit", async ev => {
   };
   const porWhatsapp = ev.submitter && ev.submitter.value === "whatsapp";
   const titulo = d.municipio ? `${d.asunto} · ${d.municipio}` : d.asunto;
-  const cuenta = via => window.goatcounter && window.goatcounter.count &&   // cuenta la consulta (sin datos de quien escribe)
-    window.goatcounter.count({ path: "consulta-" + via, event: true });
+  const cuenta = via => {   // cuenta la consulta por vía y por trámite (sin datos de quien escribe)
+    if (!window.goatcounter || !window.goatcounter.count) return;
+    for (const path of ["consulta-" + via, "tramite-" + (f.asunto.value || "sin-elegir")])
+      window.goatcounter.count({ path, title: path, event: true });
+  };
   if (f.dataset.clave && !porWhatsapp) {
     const tel = f.telefono.value.trim(), correo = f.correo.value.trim();
     const sinContacto = !tel && !correo;

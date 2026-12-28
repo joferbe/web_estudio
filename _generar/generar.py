@@ -56,7 +56,7 @@ TEXTO_FORM = (" El formulario se envía con Web3Forms, que nos reenvía tu mensa
               "antes de enviar hCaptcha comprueba que no eres un programa automático; para eso trata datos técnicos de tu navegador "
               "y puede usar una cookie propia, solo en la página de contacto." if FORMULARIO else "")
 TEXTO_MEDIR = ("Esta web no usa cookies y no guarda lo que escribes en el formulario. Cuenta las visitas con GoatCounter, "
-               "sin cookies y sin identificarte: solo qué páginas se ven y desde dónde se llega." if GOATCOUNTER else
+               "sin cookies y sin identificarte: solo qué páginas se ven, desde dónde se llega y cuántas consultas se hacen de cada trámite." if GOATCOUNTER else
                "Esta web no usa cookies, no mide las visitas y no guarda lo que escribes en el formulario.")
 
 
