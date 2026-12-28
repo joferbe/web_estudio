@@ -469,7 +469,7 @@ cuerpo = f'''
 <h2>Cuánto tiempo</h2>
 <p>Las consultas que no llegan a encargo se borran cuando dejan de ser necesarias. Los datos de un encargo se conservan durante los plazos de responsabilidad profesional y fiscal.</p>
 <h2>A quién se comunican</h2>
-<p>Solo a quien haga falta para el trabajo: ayuntamientos, Generalitat, Catastro, colegio de arquitectos o colaboradores técnicos. El correo se gestiona con Gmail, de Google, y los mensajes de WhatsApp pasan por Meta. Esas empresas pueden tratar datos fuera de la Unión Europea con las garantías que exige el Reglamento europeo.</p>
+<p>Solo a quien haga falta para el trabajo: ayuntamientos, Generalitat, Catastro, colegio de arquitectos o colaboradores técnicos. El correo se gestiona con IONOS y con Gmail, de Google, y los mensajes de WhatsApp pasan por Meta. Esas empresas pueden tratar datos fuera de la Unión Europea con las garantías que exige el Reglamento europeo.</p>
 <p>La web está alojada en GitHub Pages. GitHub puede registrar la dirección IP de las visitas por seguridad, como cualquier servidor.</p>
 <h2>Tus derechos</h2>
 <p>Puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o pedir una copia para llevártela. Basta con un correo a <a href="mailto:{E["correo"]}">{E["correo"]}</a>. Si crees que no lo hemos atendido bien, puedes reclamar ante la Agencia Española de Protección de Datos, en <a href="https://www.aepd.es">aepd.es</a>.</p></article>'''
